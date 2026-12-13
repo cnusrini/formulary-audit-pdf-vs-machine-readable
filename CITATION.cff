@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the software version used. No archived DOI is available yet."
+title: "Formulary audit"
+type: software
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable"
+url: "https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable"
+authors:
+  - name: "Formulary audit contributors"

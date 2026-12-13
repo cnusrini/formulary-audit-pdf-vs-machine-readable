@@ -1,0 +1,15 @@
+Data assets under data/ and example CSVs under examples/synthetic/ are licensed
+under Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/
+
+Attribution: formulary-audit contributors, "Formulary audit data assets",
+version 0.1.0, https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable.
+Indicate modifications and retain this notice when reusing data.
+
+Current example records are invented. No issuer documents or real payer drug
+records are redistributed. Future derived datasets need separate source-rights
+and attribution review. Schemas copied to data/schema/ are also available under
+Apache-2.0 in src/formulary_audit/schema/json/. Python generators and other
+software remain under Apache-2.0.

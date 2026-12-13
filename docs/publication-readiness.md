@@ -1,0 +1,34 @@
+# Publication readiness
+
+Version 0.1.0 is an initial implementation, not a submission-ready research
+release. A directory layout alone does not establish SoftwareX acceptance.
+
+The initial implementation supplies a package, CLI/API, versioned SQL rules,
+validation, reports, evidence snapshots, invented examples, tests, CI, and docs.
+
+Remaining work:
+
+- Obtain applicable real sources, plan years, normalized exports, verified plan
+  sets, and tier maps. Approve rules against actual document conventions.
+- Create the hand-verified fixture with independent second verification.
+- Measure real fixture correctness, producer agreement, and full-export payer
+  statistics with traceable manifests. Do not substitute synthetic results.
+- Decide whether normalized research exports can be published, with a separate
+  source-rights and terms review before releasing real derived data.
+- Demonstrate scientific utility and compare related work; no novelty claim is
+  established by this implementation.
+- Confirm author identities, contributions, contact details, affiliations,
+  funding, competing interests, and applicable AI-use disclosures.
+- Verify the current official template, word limits, and metadata requirements
+  directly before submission; the build guide's limit is not confirmed here.
+- Prepare a reviewed release from main, archive the exact version, obtain
+  software/dataset DOIs as appropriate, and update citation metadata.
+- Enable GitHub secret scanning and push protection separately.
+
+Official references:
+
+- [Author guide](https://www.sciencedirect.com/journal/softwarex/publish/guide-for-authors)
+- [Reviewer form](https://legacyfileshare.elsevier.com/promis_misc/softwarex-reviewer-form.pdf)
+
+These files do not create a manuscript, PyPI release, Zenodo deposit, DOI,
+GitHub security setting, or journal submission.
