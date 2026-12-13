@@ -1,3 +1,4 @@
 * text=auto eol=lf
 *.csv text eol=lf
 *.docx binary
+data/payer_samples/*.json -text

@@ -1,7 +1,12 @@
 # Publication readiness
 
-Version 0.1.0 is an initial implementation, not a submission-ready research
+Version 0.2.0 is an initial implementation, not a submission-ready research
 release. A directory layout alone does not establish SoftwareX acceptance.
+
+The repository now includes 150 selected producer-supplied PDF/JSON records from
+BSW TX 2026, Harbor TX 2027, and AvMed standard FL 2027. They do not include policy
+records, source capture dates, or coverage flags, and are not independently
+verified. Final cohort selection and complete normalized exports remain open.
 
 The initial implementation supplies a package, CLI/API, versioned SQL rules,
 validation, reports, evidence snapshots, invented examples, tests, CI, and docs.

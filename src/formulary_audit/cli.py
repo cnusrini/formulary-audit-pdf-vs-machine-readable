@@ -23,6 +23,7 @@ from formulary_audit.reports.output import (
     write_audit,
     write_stats,
 )
+from formulary_audit.samples import import_samples
 
 app = typer.Typer(
     no_args_is_help=True, help="Audit normalized formulary inputs across three sources."
@@ -66,6 +67,13 @@ def validate(folder: Path) -> None:
     tables, _ = load_tables(folder)
     validate_tables(tables)
     typer.echo("Valid normalized export: " + ", ".join(f"{k}={len(v)}" for k, v in tables.items()))
+
+
+@app.command()
+@guarded
+def import_payer_samples(folder: Path, db: Annotated[Path, typer.Option("--db")]) -> None:
+    """Load supplied two-source JSON samples into separate DuckDB analysis tables."""
+    typer.echo(json.dumps(import_samples(folder, db), indent=2))
 
 
 @app.command()

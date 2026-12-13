@@ -1,7 +1,14 @@
 # Reproducibility
 
-Version 0.1.0 has no real payer results. These commands reproduce software checks
+Version 0.2.0 has no independently verified payer results. These commands reproduce software checks
 and the entirely invented demonstration:
+
+The supplied BSW, Harbor, and AvMed samples can separately be loaded with
+`formulary-audit import-payer-samples data/payer_samples --db analysis/payer_samples.duckdb`.
+This rebuilds the local analysis database from committed original JSON, preserving
+supplied population summaries separately from calculated sample-label checks.
+Checksums are under `data/payer_samples/SHA256SUMS`; no policy or coverage data is
+inferred. These are not the independent hand-verified fixture or full export.
 
 ```sh
 python -m venv .venv

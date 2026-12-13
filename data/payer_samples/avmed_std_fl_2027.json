@@ -1,0 +1,1358 @@
+{
+  "payer": "AvMed (standard 4-tier)",
+  "state": "FL",
+  "plan_year": 2027,
+  "plan_id": "PLAN-SRC4250FF7354EE4AF1A5F6650A453A248B",
+  "pdf_source": {
+    "source_document_id": "DOC-C2537568-447A-4202-AE7D-ACDD3BE79DB6",
+    "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/2027-individual-and-family-plan-formulary-standard.pdf"
+  },
+  "json_source": {
+    "source_document_id": "DOC-2F0C2782-2C84-4F29-BC0C-F3416AF64903",
+    "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/2027-esi-standard-plan-formulary.json"
+  },
+  "summary": {
+    "total_drugs_in_both_pdf_and_json": 3073,
+    "matching_count": 2761,
+    "not_matching_count": 312,
+    "pct_matching": 89.85,
+    "pct_not_matching": 10.15,
+    "json_only_count": 595,
+    "pdf_only_count": 147,
+    "pdf_only_excluded_non_pharmacy_count": 45,
+    "percentage_basis": "Percentages are computed over drugs present in both the PDF and the JSON.",
+    "match_definition": "Match means tier, PA, ST and QL are all equal between the JSON and PDF values.",
+    "not_matching_by_field": {
+      "tier": 73,
+      "pa": 194,
+      "st": 1,
+      "ql": 60
+    },
+    "not_matching_sample_by_field": {
+      "tier": 8,
+      "pa": 6,
+      "st": 1,
+      "ql": 13
+    }
+  },
+  "notes": [
+    "Source: formulary.silver.drug_coverage (live, read-only). A drug present in both sources is one row with candidate_id MRJSON-* whose source_text contains \"|| PDL p.\".",
+    "json values are read from the drugs.json text stored in source_text; JSON tier labels are mapped to tier numbers (GENERIC=1, PREFERRED-BRAND=2, NON-PREFERRED-BRAND=3, SPECIALTY/SPECIALTY-DRUGS=4, ZERO-COST-SHARE-PREVENTIVE-DRUGS=0).",
+    "pdf values: silver stores no separate PDF columns. The PDF tier is read from the PDL text in source_text; where the loader recorded a difference it is taken from the \"checks:\" text. PDF PA/ST/QL equal the JSON value unless the \"checks:\" text records \"JSON x vs PDF y\". This reproduces the loader's parsed PDF flags.",
+    "stored values are the tier/PA/ST/QL currently in silver after the load rules were applied.",
+    "Drugs are picked deterministically: ordered by drug_name and spread round-robin across JSON tiers (matching) or across mismatch type tier, PA, ST, QL (not matching).",
+    "AvMed PDF prints \"9\" for Zero Cost Share Preventive Drugs; the loader stores these as tier 0. pdf.tier uses 0 and pdf.tier_as_printed_in_pdf shows 9."
+  ],
+  "matching_drugs": [
+    {
+      "drug_name": "0.5 ml diphtheria toxoid vaccine, inactivated 4 unt/ml / tetanus toxoid vaccine, inactivated 10 unt/ml injection [tenivac]",
+      "rxcui": "1190916",
+      "json": {
+        "tier": 0,
+        "tier_label": "ZERO-COST-SHARE-PREVENTIVE-DRUGS",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 0,
+        "tier_as_printed_in_pdf": 9,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 0,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 70
+    },
+    {
+      "drug_name": "0.5 ml heparin sodium, porcine 10000 unt/ml injection",
+      "rxcui": "1658634",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 45
+    },
+    {
+      "drug_name": "0.1 ml glucagon 5 mg/ml auto-injector [gvoke]",
+      "rxcui": "2199304",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 57
+    },
+    {
+      "drug_name": "0.15 ml methotrexate 50 mg/ml auto-injector [rasuvo]",
+      "rxcui": "1544404",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 71
+    },
+    {
+      "drug_name": "0.2 ml adalimumab-ryvk 100 mg/ml prefilled syringe [simlandi]",
+      "rxcui": "2688823",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY-DRUGS",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 72
+    },
+    {
+      "drug_name": "0.5 ml diphtheria toxoid vaccine, inactivated 4 unt/ml / tetanus toxoid vaccine, inactivated 10 unt/ml prefilled syringe [tenivac]",
+      "rxcui": "1190919",
+      "json": {
+        "tier": 0,
+        "tier_label": "ZERO-COST-SHARE-PREVENTIVE-DRUGS",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 0,
+        "tier_as_printed_in_pdf": 9,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 0,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 70
+    },
+    {
+      "drug_name": "0.5 ml sumatriptan 12 mg/ml auto-injector",
+      "rxcui": "1657151",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 27
+    },
+    {
+      "drug_name": "0.2 ml glucagon 5 mg/ml auto-injector [gvoke]",
+      "rxcui": "2199308",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 57
+    },
+    {
+      "drug_name": "0.2 ml methotrexate 50 mg/ml auto-injector [rasuvo]",
+      "rxcui": "1544383",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 71
+    },
+    {
+      "drug_name": "0.2 ml dalteparin sodium 12500 unt/ml prefilled syringe [fragmin]",
+      "rxcui": "978727",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY-DRUGS",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 4,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 45
+    },
+    {
+      "drug_name": "0.5 ml haemophilus influenzae type b strain 1482, capsular polysaccharide inactivated tetanus toxoid conjugate vaccine 0.068 mg/ml injection [acthib]",
+      "rxcui": "1300468",
+      "json": {
+        "tier": 0,
+        "tier_label": "ZERO-COST-SHARE-PREVENTIVE-DRUGS",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 0,
+        "tier_as_printed_in_pdf": 9,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 0,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 68
+    },
+    {
+      "drug_name": "0.5 ml sumatriptan 12 mg/ml injection",
+      "rxcui": "313165",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 27
+    },
+    {
+      "drug_name": "0.2 ml glucagon 5 mg/ml injection [gvoke]",
+      "rxcui": "2587361",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 57
+    },
+    {
+      "drug_name": "0.25 ml methotrexate 50 mg/ml auto-injector [rasuvo]",
+      "rxcui": "1544386",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 71
+    },
+    {
+      "drug_name": "0.2 ml dalteparin sodium 25000 unt/ml prefilled syringe [fragmin]",
+      "rxcui": "978735",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY-DRUGS",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 4,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 45
+    },
+    {
+      "drug_name": "0.5 ml haemophilus influenzae type b strain 20752, capsular polysaccharide inactivated tetanus toxoid conjugate vaccine 0.07 mg/ml injection [hiberix]",
+      "rxcui": "1300810",
+      "json": {
+        "tier": 0,
+        "tier_label": "ZERO-COST-SHARE-PREVENTIVE-DRUGS",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 0,
+        "tier_as_printed_in_pdf": 9,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 0,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 69
+    },
+    {
+      "drug_name": "1 ml medroxyprogesterone acetate 150 mg/ml injection",
+      "rxcui": "1000126",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 73
+    },
+    {
+      "drug_name": "0.2 ml glucagon 5 mg/ml prefilled syringe [gvoke]",
+      "rxcui": "2199316",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 57
+    },
+    {
+      "drug_name": "0.3 ml methotrexate 50 mg/ml auto-injector [rasuvo]",
+      "rxcui": "1544388",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 71
+    },
+    {
+      "drug_name": "0.2 ml fitusiran 100 mg/ml injection [qfitlia]",
+      "rxcui": "2709458",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY-DRUGS",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 46
+    },
+    {
+      "drug_name": "0.5 ml hepatitis a vaccine (inactivated) strain hm175 1440 unt/ml prefilled syringe [havrix]",
+      "rxcui": "798482",
+      "json": {
+        "tier": 0,
+        "tier_label": "ZERO-COST-SHARE-PREVENTIVE-DRUGS",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 0,
+        "tier_as_printed_in_pdf": 9,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 0,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 69
+    },
+    {
+      "drug_name": "1 ml medroxyprogesterone acetate 150 mg/ml prefilled syringe",
+      "rxcui": "1000153",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 73
+    },
+    {
+      "drug_name": "0.25 mg, 0.5 mg dose 3 ml semaglutide 0.68 mg/ml pen injector [ozempic]",
+      "rxcui": "2619154",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 61
+    },
+    {
+      "drug_name": "0.35 ml methotrexate 50 mg/ml auto-injector [rasuvo]",
+      "rxcui": "1544390",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 71
+    },
+    {
+      "drug_name": "0.2 ml lanreotide 300 mg/ml prefilled syringe [somatuline]",
+      "rxcui": "749813",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY-DRUGS",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 23
+    },
+    {
+      "drug_name": "0.5 ml hepatitis b surface antigen vaccine 0.01 mg/ml injection [recombivax]",
+      "rxcui": "1658155",
+      "json": {
+        "tier": 0,
+        "tier_label": "ZERO-COST-SHARE-PREVENTIVE-DRUGS",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 0,
+        "tier_as_printed_in_pdf": 9,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 0,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 70
+    },
+    {
+      "drug_name": "1 ml naloxone hydrochloride 0.4 mg/ml cartridge",
+      "rxcui": "1191234",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 32
+    },
+    {
+      "drug_name": "0.4 ml cyclosporine 0.5 mg/ml ophthalmic suspension",
+      "rxcui": "2572292",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 80
+    },
+    {
+      "drug_name": "0.4 ml methotrexate 50 mg/ml auto-injector [rasuvo]",
+      "rxcui": "1544394",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 71
+    },
+    {
+      "drug_name": "0.25 ml leuprolide acetate 30 mg/ml prefilled syringe [eligard]",
+      "rxcui": "825334",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY-DRUGS",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 20
+    }
+  ],
+  "not_matching_drugs": [
+    {
+      "drug_name": "200 actuat ipratropium bromide 0.017 mg/actuat metered dose inhaler",
+      "rxcui": "836343",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "tier",
+        "ql"
+      ],
+      "pdf_page": 84
+    },
+    {
+      "drug_name": "0.25 ml paliperidone palmitate 156 mg/ml prefilled syringe [erzofri]",
+      "rxcui": "2699353",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "pa"
+      ],
+      "pdf_page": 35
+    },
+    {
+      "drug_name": "dapsone 0.05 mg/mg topical gel",
+      "rxcui": "607295",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "tier",
+        "st"
+      ],
+      "pdf_page": 17
+    },
+    {
+      "drug_name": "0.5 ml nalmefene 3 mg/ml auto-injector [zurnai]",
+      "rxcui": "2720812",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 33
+    },
+    {
+      "drug_name": "30/70 release 24 hr methylphenidate hydrochloride 10 mg extended release oral capsule",
+      "rxcui": "1806181",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "tier",
+        "ql"
+      ],
+      "pdf_page": 83
+    },
+    {
+      "drug_name": "0.25 ml paliperidone palmitate 156 mg/ml prefilled syringe [invega]",
+      "rxcui": "858074",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "pa"
+      ],
+      "pdf_page": 37
+    },
+    {
+      "drug_name": "0.5 ml naloxone hydrochloride 10 mg/ml prefilled syringe [zimhi]",
+      "rxcui": "2589618",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 33
+    },
+    {
+      "drug_name": "30/70 release 24 hr methylphenidate hydrochloride 20 mg extended release oral capsule",
+      "rxcui": "1806187",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "tier",
+        "ql"
+      ],
+      "pdf_page": 83
+    },
+    {
+      "drug_name": "0.5 ml paliperidone palmitate 156 mg/ml prefilled syringe [erzofri]",
+      "rxcui": "2699354",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "pa"
+      ],
+      "pdf_page": 35
+    },
+    {
+      "drug_name": "0.5 unt doses 3 ml insulin lispro 100 unt/ml pen injector [humalog]",
+      "rxcui": "1926332",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 58
+    },
+    {
+      "drug_name": "30/70 release 24 hr methylphenidate hydrochloride 30 mg extended release oral capsule",
+      "rxcui": "1806189",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "tier",
+        "ql"
+      ],
+      "pdf_page": 83
+    },
+    {
+      "drug_name": "0.5 ml paliperidone palmitate 156 mg/ml prefilled syringe [invega]",
+      "rxcui": "858051",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "pa"
+      ],
+      "pdf_page": 37
+    },
+    {
+      "drug_name": "1.5 ml insulin glargine 300 unt/ml pen injector [toujeo]",
+      "rxcui": "1604544",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 59
+    },
+    {
+      "drug_name": "30/70 release 24 hr methylphenidate hydrochloride 40 mg extended release oral capsule",
+      "rxcui": "1806191",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "tier",
+        "ql"
+      ],
+      "pdf_page": 83
+    },
+    {
+      "drug_name": "0.5 ml respiratory syncytial virus pre-fusion f glycoprotein mrna 0.1 mg/ml prefilled syringe [mresvia]",
+      "rxcui": "2685012",
+      "json": {
+        "tier": 0,
+        "tier_label": "ZERO-COST-SHARE-PREVENTIVE-DRUGS",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 0,
+        "tier_as_printed_in_pdf": 9,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 0,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "pa"
+      ],
+      "pdf_page": 69
+    },
+    {
+      "drug_name": "24 hr nicotine 0.292 mg/hr transdermal system",
+      "rxcui": "198031",
+      "json": {
+        "tier": 0,
+        "tier_label": "ZERO-COST-SHARE-PREVENTIVE-DRUGS",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 0,
+        "tier_as_printed_in_pdf": 9,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 0,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 54
+    },
+    {
+      "drug_name": "30/70 release 24 hr methylphenidate hydrochloride 50 mg extended release oral capsule",
+      "rxcui": "1806193",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "tier",
+        "ql"
+      ],
+      "pdf_page": 83
+    },
+    {
+      "drug_name": "0.5 ml respiratory syncytial virus pre-fusion f protein, a, recombinant, stabilized 0.12 mg/ml / respiratory syncytial virus pre-fusion f protein, b, recombinant, stabilized 0.12 mg/ml injection [abrysvo]",
+      "rxcui": "2642148",
+      "json": {
+        "tier": 0,
+        "tier_label": "ZERO-COST-SHARE-PREVENTIVE-DRUGS",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 0,
+        "tier_as_printed_in_pdf": 9,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 0,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "pa"
+      ],
+      "pdf_page": 68
+    },
+    {
+      "drug_name": "24 hr nicotine 0.583 mg/hr transdermal system",
+      "rxcui": "198029",
+      "json": {
+        "tier": 0,
+        "tier_label": "ZERO-COST-SHARE-PREVENTIVE-DRUGS",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 0,
+        "tier_as_printed_in_pdf": 9,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 0,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 54
+    },
+    {
+      "drug_name": "30/70 release 24 hr methylphenidate hydrochloride 60 mg extended release oral capsule",
+      "rxcui": "1806197",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "tier",
+        "ql"
+      ],
+      "pdf_page": 83
+    }
+  ]
+}

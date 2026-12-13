@@ -1,5 +1,13 @@
 # CLI and Python API
 
+`formulary-audit import-payer-samples data/payer_samples --db analysis/payer_samples.duckdb`
+loads supplied two-source sample JSON into separate analysis tables and prints a
+hash inventory and calculated sample counts. This is not the five-table engine
+loader; coverage, capture dates, and policy records are not inferred. The command
+validates input structure and duplicate scopes/RxCUIs before creating a new DB.
+It preserves supplied summaries separately from computed sample checks. See
+the repository's `analysis/README.md` for SQL queries and interpretation.
+
 ```sh
 formulary-audit --version
 formulary-audit --rules-version

@@ -4,10 +4,14 @@ Compare normalized records from formulary PDFs, CMS `drugs.json`, and
 prior-authorization / step-therapy policy documents. A versioned DuckDB engine
 reports disagreements by **payer, formulary, and RxNorm ID**, with source evidence.
 
-**Status: v0.1.0, initial implementation with entirely invented demonstration
-data.** No real payer fixture, producer validation, prevalence results, journal
+**Status: v0.2.0, initial implementation with invented demonstrations and
+150 producer-supplied payer sample records.** No independently verified payer fixture,
+producer validation, engine-derived prevalence results, journal
 submission, or DOI is claimed. Intended research payers are UnitedHealthcare,
-BCBS of Texas, and Cigna; the engine accepts other payer IDs too. This tool checks
+BCBS of Texas, and Cigna. Newly supplied two-source samples cover Baylor Scott &
+White (TX 2026), Harbor Health (TX 2027), and AvMed standard (FL 2027); the final
+three-source study cohort remains to be confirmed. The engine accepts other payer IDs.
+This tool checks
 source consistency; it does not establish clinical correctness or determine coverage.
 
 ## Install and run
@@ -68,6 +72,21 @@ outcome counts, and exclusions. Metadata records versions, input hashes, options
 selected payers, runtime, Python, and DuckDB versions. Reports contain normalized
 input evidence; review them before sharing private data.
 
+## Supplied payer samples
+
+The three original JSON exports are in `data/payer_samples/`. They contain
+selected PDF/JSON comparisons and producer aggregates, without policy records
+or all required normalized engine fields. Load them into a separate analysis DB:
+
+```sh
+formulary-audit import-payer-samples data/payer_samples --db analysis/payer_samples.duckdb
+```
+
+This preserves original values, notes, URLs, hashes, tier 0 and printed tier 9.
+It does not invent coverage or capture dates, or treat producer values as
+independent ground truth. See [analysis queries](analysis/README.md) and
+[sample provenance](data/payer_samples/README.md). The DB is local and reproducible.
+
 ## Python API
 
 ```python
@@ -103,9 +122,10 @@ release code. Feature branches do not publish releases automatically.
 
 ## Licenses and citation
 
-Code: Apache-2.0 in identical `LICENSE` and `LICENSE.txt` files. Data assets:
+Code: Apache-2.0 in identical `LICENSE` and `LICENSE.txt` files. Project-created data assets:
 CC BY 4.0, as described in [data/LICENSE.txt](data/LICENSE.txt). Issuer documents
-are not redistributed. Publishing derived real data requires a separate review
+are not redistributed. Supplied payer exports are preserved under their source
+rights without a new project license grant. Publishing other derived real data requires a separate review
 of source terms and rights.
 
 Use [CITATION.cff](CITATION.cff) and include the version and repository URL. No

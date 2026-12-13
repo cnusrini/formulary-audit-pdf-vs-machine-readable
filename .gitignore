@@ -230,3 +230,4 @@ exports/
 *.duckdb
 *.duckdb.wal
 .DS_Store
+analysis/*_import.json

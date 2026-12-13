@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+- Preserve three supplied payer JSON exports: BSW TX 2026, Harbor TX 2027,
+  and AvMed standard FL 2027, totaling 150 selected two-source records.
+- Add a validated, reproducible DuckDB sample importer with source hashes,
+  raw values, provenance, supplied aggregate summaries, and sample label checks.
+- Preserve tier 0 and AvMed's printed tier 9 without altering engine tier ranks.
+- Keep producer-derived samples separate from the independent research fixture
+  and three-source engine results; document cohort and denominator differences.
+
 ## 0.1.0
 
 - Installable Python package, CLI/API, and normalized five-table validation.

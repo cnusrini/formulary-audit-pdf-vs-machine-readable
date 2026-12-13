@@ -1,0 +1,1342 @@
+{
+  "payer": "Baylor Scott & White Health Plan",
+  "state": "TX",
+  "plan_year": 2026,
+  "plan_id": "PLAN-SRC954BC675129445749C8D5CA2492B9D33",
+  "pdf_source": {
+    "source_document_id": "DOC-566E1909-9F66-41FE-9B29-548493E13631",
+    "url": "https://wadcdnstorageprod.blob.core.windows.net/bswhp/Formulary/Essential-Health-Benefits-Formulary-26.pdf",
+    "url_note": "raw.source_document.source_url is blank for BSW; URL taken from the BSW load records on the box"
+  },
+  "json_source": {
+    "source_document_id": "DOC-9B118F35-2A2F-42D6-8CAE-EA3AA4B6177A",
+    "url": "https://my.firstcare.com/ApiGatewayApi/api/CmsDocument/swhp/drugs.json",
+    "url_note": "raw.source_document.source_url is blank for BSW; URL taken from the BSW load records on the box"
+  },
+  "summary": {
+    "total_drugs_in_both_pdf_and_json": 3958,
+    "matching_count": 3280,
+    "not_matching_count": 678,
+    "pct_matching": 82.87,
+    "pct_not_matching": 17.13,
+    "json_only_count": 56,
+    "pdf_only_count": 2946,
+    "pdf_only_excluded_non_pharmacy_count": 2196,
+    "percentage_basis": "Percentages are computed over drugs present in both the PDF and the JSON.",
+    "match_definition": "Match means tier, PA, ST and QL are all equal between the JSON and PDF values.",
+    "not_matching_by_field": {
+      "tier": 18,
+      "pa": 6,
+      "st": 518,
+      "ql": 147
+    },
+    "not_matching_sample_by_field": {
+      "tier": 5,
+      "pa": 5,
+      "st": 5,
+      "ql": 6
+    }
+  },
+  "notes": [
+    "Source: formulary.silver.drug_coverage (live, read-only). A drug present in both sources is one row with candidate_id MRJSON-* whose source_text contains \"|| PDL p.\".",
+    "json values are read from the drugs.json text stored in source_text; JSON tier labels are mapped to tier numbers (GENERIC=1, PREFERRED-BRAND=2, NON-PREFERRED-BRAND=3, SPECIALTY/SPECIALTY-DRUGS=4, ZERO-COST-SHARE-PREVENTIVE-DRUGS=0).",
+    "pdf values: silver stores no separate PDF columns. The PDF tier is read from the PDL text in source_text; where the loader recorded a difference it is taken from the \"checks:\" text. PDF PA/ST/QL equal the JSON value unless the \"checks:\" text records \"JSON x vs PDF y\". This reproduces the loader's parsed PDF flags.",
+    "stored values are the tier/PA/ST/QL currently in silver after the load rules were applied.",
+    "Drugs are picked deterministically: ordered by drug_name and spread round-robin across JSON tiers (matching) or across mismatch type tier, PA, ST, QL (not matching)."
+  ],
+  "matching_drugs": [
+    {
+      "drug_name": "0.5 ml heparin sodium, porcine 10000 unt/ml cartridge",
+      "rxcui": "1361853",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 115
+    },
+    {
+      "drug_name": "advair hfa 115-21 mcg/act aerosol",
+      "rxcui": "896245",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 359
+    },
+    {
+      "drug_name": "acetaminophen-codeine 300-30 mg/12.5ml solution",
+      "rxcui": "993755",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 23
+    },
+    {
+      "drug_name": "1 ml epoetin alfa-epbx 10000 unt/ml injection [retacrit]",
+      "rxcui": "2047596",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 119
+    },
+    {
+      "drug_name": "0.5 ml heparin sodium, porcine 10000 unt/ml injection",
+      "rxcui": "1658634",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 115
+    },
+    {
+      "drug_name": "advair hfa 230-21 mcg/act aerosol",
+      "rxcui": "896273",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 359
+    },
+    {
+      "drug_name": "addyi 100 mg tab",
+      "rxcui": "1666391",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 3,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 200
+    },
+    {
+      "drug_name": "abiraterone acetate 250 mg tab",
+      "rxcui": "1100075",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 61
+    },
+    {
+      "drug_name": "0.5 ml heparin sodium, porcine 10000 unt/ml prefilled syringe",
+      "rxcui": "2121591",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 115
+    },
+    {
+      "drug_name": "advair hfa 45-21 mcg/act aerosol",
+      "rxcui": "896237",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 359
+    },
+    {
+      "drug_name": "alendronate sodium 5 mg tab",
+      "rxcui": "904425",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 250
+    },
+    {
+      "drug_name": "abiraterone acetate 500 mg tab",
+      "rxcui": "1918042",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 61
+    },
+    {
+      "drug_name": "1 ml heparin sodium, porcine 1000 unt/ml injection",
+      "rxcui": "1658659",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 115
+    },
+    {
+      "drug_name": "aimovig 140 mg/ml soln a-inj",
+      "rxcui": "2120195",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 165
+    },
+    {
+      "drug_name": "alocril 2 % solution",
+      "rxcui": "897294",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 346
+    },
+    {
+      "drug_name": "acthar 80 unit/ml gel",
+      "rxcui": "1040025",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 201
+    },
+    {
+      "drug_name": "1 ml heparin sodium, porcine 10000 unt/ml injection",
+      "rxcui": "1658637",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 115
+    },
+    {
+      "drug_name": "aimovig 70 mg/ml soln a-inj",
+      "rxcui": "2045638",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 165
+    },
+    {
+      "drug_name": "alomide 0.1 % solution",
+      "rxcui": "206792",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 346
+    },
+    {
+      "drug_name": "actimmune 100 mcg/0.5ml solution",
+      "rxcui": "751970",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 4,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 238
+    },
+    {
+      "drug_name": "1 ml heparin sodium, porcine 5000 unt/ml cartridge",
+      "rxcui": "1659260",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 115
+    },
+    {
+      "drug_name": "anoro ellipta 62.5-25 mcg/act aer pow ba",
+      "rxcui": "1487528",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 359
+    },
+    {
+      "drug_name": "alora 0.025 mg/24hr patch tw",
+      "rxcui": "486155",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 206
+    },
+    {
+      "drug_name": "adalimumab-aaty (1 pen) 80 mg/0.8ml aut-ij kit",
+      "rxcui": "2668487",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 238
+    },
+    {
+      "drug_name": "1 ml heparin sodium, porcine 5000 unt/ml injection",
+      "rxcui": "1659263",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 115
+    },
+    {
+      "drug_name": "apretude 600 mg/3ml susp",
+      "rxcui": "2588080",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 94
+    },
+    {
+      "drug_name": "alora 0.075 mg/24hr patch tw",
+      "rxcui": "1149645",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 206
+    },
+    {
+      "drug_name": "adalimumab-aaty (2 pen) 40 mg/0.4ml aut-ij kit",
+      "rxcui": "2639651",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 238
+    },
+    {
+      "drug_name": "abacavir sulfate 20 mg/ml solution",
+      "rxcui": "242680",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 96
+    },
+    {
+      "drug_name": "aptiom 200 mg tab",
+      "rxcui": "1482513",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 46
+    }
+  ],
+  "not_matching_drugs": [
+    {
+      "drug_name": "albuterol sulfate (5 mg/ml) 0.5% nebu soln",
+      "rxcui": "245314",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "tier"
+      ],
+      "pdf_page": 352
+    },
+    {
+      "drug_name": "hympavzi 150 mg/ml soln a-inj",
+      "rxcui": "2697146",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "pa",
+        "ql"
+      ],
+      "pdf_page": 123
+    },
+    {
+      "drug_name": "afirmelle 0.1-20 mg-mcg tab",
+      "rxcui": "1860414",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "st"
+      ],
+      "pdf_page": 206
+    },
+    {
+      "drug_name": "0.5 ml sumatriptan 12 mg/ml auto-injector",
+      "rxcui": "1657151",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 167
+    },
+    {
+      "drug_name": "amoxicillin-pot clavulanate er 1000-62.5 mg tab er 12h",
+      "rxcui": "617995",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "tier"
+      ],
+      "pdf_page": 37
+    },
+    {
+      "drug_name": "kerendia 10 mg tab",
+      "rxcui": "2562822",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": true,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": true,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": true,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "pa"
+      ],
+      "pdf_page": 104
+    },
+    {
+      "drug_name": "alclometasone dipropionate 0.05 % cream",
+      "rxcui": "855474",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": true,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "st"
+      ],
+      "pdf_page": 201
+    },
+    {
+      "drug_name": "0.5 ml sumatriptan 12 mg/ml cartridge",
+      "rxcui": "1657160",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 167
+    },
+    {
+      "drug_name": "carbidopa-levodopa 10-100 mg tab disp",
+      "rxcui": "483090",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "tier"
+      ],
+      "pdf_page": 91
+    },
+    {
+      "drug_name": "kerendia 20 mg tab",
+      "rxcui": "2562826",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": true,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": true,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": true,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "pa"
+      ],
+      "pdf_page": 104
+    },
+    {
+      "drug_name": "alclometasone dipropionate 0.05 % ointment",
+      "rxcui": "855480",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": true,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "st"
+      ],
+      "pdf_page": 181
+    },
+    {
+      "drug_name": "ajovy 225 mg/1.5ml soln a-inj",
+      "rxcui": "2287905",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 165
+    },
+    {
+      "drug_name": "carbidopa-levodopa 25-100 mg tab disp",
+      "rxcui": "476399",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "tier"
+      ],
+      "pdf_page": 91
+    },
+    {
+      "drug_name": "leucovorin calcium 15 mg tab",
+      "rxcui": "197861",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "pa"
+      ],
+      "pdf_page": 67
+    },
+    {
+      "drug_name": "altavera 0.15-30 mg-mcg tab",
+      "rxcui": "1006065",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "st"
+      ],
+      "pdf_page": 206
+    },
+    {
+      "drug_name": "ajovy 225 mg/1.5ml soln prsyr",
+      "rxcui": "2056700",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 165
+    },
+    {
+      "drug_name": "carbidopa-levodopa 25-250 mg tab disp",
+      "rxcui": "476515",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "tier"
+      ],
+      "pdf_page": 91
+    },
+    {
+      "drug_name": "leucovorin calcium 25 mg tab",
+      "rxcui": "197862",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "pa"
+      ],
+      "pdf_page": 67
+    },
+    {
+      "drug_name": "amethyst 90-20 mcg tab",
+      "rxcui": "1112715",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "st"
+      ],
+      "pdf_page": 206
+    },
+    {
+      "drug_name": "almotriptan malate 12.5 mg tab",
+      "rxcui": "284205",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 165
+    }
+  ]
+}

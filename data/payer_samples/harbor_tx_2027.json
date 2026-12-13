@@ -1,0 +1,1342 @@
+{
+  "payer": "Harbor Health",
+  "state": "TX",
+  "plan_year": 2027,
+  "plan_id": "PLAN-SRC3BC96A9D325F4546817C44F3291F9E59",
+  "pdf_source": {
+    "source_document_id": "DOC-715E8D41-21FC-4DE8-A924-651FDAB7D55B",
+    "url": "https://assets.harborhealth.com/cms/IFP_Formulary_PY_2027_PDF_244986350e.pdf"
+  },
+  "json_source": {
+    "source_document_id": "DOC-2E8A8D64-47A7-4896-85BB-BCCBF10CF908",
+    "url": "https://assets.harborhealth.com/qhp/mrf/drugs-2027.json"
+  },
+  "summary": {
+    "total_drugs_in_both_pdf_and_json": 3950,
+    "matching_count": 3822,
+    "not_matching_count": 128,
+    "pct_matching": 96.76,
+    "pct_not_matching": 3.24,
+    "json_only_count": 142,
+    "pdf_only_count": 1943,
+    "pdf_only_excluded_non_pharmacy_count": 1573,
+    "percentage_basis": "Percentages are computed over drugs present in both the PDF and the JSON.",
+    "match_definition": "Match means tier, PA, ST and QL are all equal between the JSON and PDF values.",
+    "not_matching_by_field": {
+      "tier": 13,
+      "pa": 17,
+      "st": 3,
+      "ql": 103
+    },
+    "not_matching_sample_by_field": {
+      "tier": 6,
+      "pa": 6,
+      "st": 3,
+      "ql": 8
+    }
+  },
+  "notes": [
+    "Source: formulary.silver.drug_coverage (live, read-only). A drug present in both sources is one row with candidate_id MRJSON-* whose source_text contains \"|| PDL p.\".",
+    "json values are read from the drugs.json text stored in source_text; JSON tier labels are mapped to tier numbers (GENERIC=1, PREFERRED-BRAND=2, NON-PREFERRED-BRAND=3, SPECIALTY/SPECIALTY-DRUGS=4, ZERO-COST-SHARE-PREVENTIVE-DRUGS=0).",
+    "pdf values: silver stores no separate PDF columns. The PDF tier is read from the PDL text in source_text; where the loader recorded a difference it is taken from the \"checks:\" text. PDF PA/ST/QL equal the JSON value unless the \"checks:\" text records \"JSON x vs PDF y\". This reproduces the loader's parsed PDF flags.",
+    "stored values are the tier/PA/ST/QL currently in silver after the load rules were applied.",
+    "Drugs are picked deterministically: ordered by drug_name and spread round-robin across JSON tiers (matching) or across mismatch type tier, PA, ST, QL (not matching)."
+  ],
+  "matching_drugs": [
+    {
+      "drug_name": "abacavir sulfate 20 mg/ml solution [abacavir sulfate]",
+      "rxcui": "242680",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 89
+    },
+    {
+      "drug_name": "advair hfa 115-21 mcg/act aerosol [advair hfa]",
+      "rxcui": "896245",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 373
+    },
+    {
+      "drug_name": "acetaminophen-codeine 300-30 mg/12.5ml solution [acetaminophen-codeine]",
+      "rxcui": "993755",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 9
+    },
+    {
+      "drug_name": "abiraterone acetate 250 mg tab [abiraterone acetate]",
+      "rxcui": "1100075",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 52
+    },
+    {
+      "drug_name": "abacavir sulfate 300 mg tab [abacavir sulfate]",
+      "rxcui": "242679",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 89
+    },
+    {
+      "drug_name": "advair hfa 230-21 mcg/act aerosol [advair hfa]",
+      "rxcui": "896273",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 373
+    },
+    {
+      "drug_name": "addyi 100 mg tab [addyi]",
+      "rxcui": "1666391",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 3,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 180
+    },
+    {
+      "drug_name": "abiraterone acetate 500 mg tab [abiraterone acetate]",
+      "rxcui": "1918042",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 52
+    },
+    {
+      "drug_name": "abacavir sulfate-lamivudine 600-300 mg tab [abacavir sulfate-lamivudine]",
+      "rxcui": "602393",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 89
+    },
+    {
+      "drug_name": "advair hfa 45-21 mcg/act aerosol [advair hfa]",
+      "rxcui": "896237",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 374
+    },
+    {
+      "drug_name": "alclometasone dipropionate 0.05 % ointment [alclometasone dipropionate]",
+      "rxcui": "855480",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 157
+    },
+    {
+      "drug_name": "abirtega 250 mg tab [abirtega]",
+      "rxcui": "2702601",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 52
+    },
+    {
+      "drug_name": "abigale 1-0.5 mg tab [abigale]",
+      "rxcui": "2706646",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 189
+    },
+    {
+      "drug_name": "aimovig 140 mg/ml soln a-inj [aimovig]",
+      "rxcui": "2120195",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 47
+    },
+    {
+      "drug_name": "alocril 2 % solution [alocril]",
+      "rxcui": "897294",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 360
+    },
+    {
+      "drug_name": "acthar 80 unit/ml gel [acthar]",
+      "rxcui": "1040025",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 181
+    },
+    {
+      "drug_name": "abigale lo 0.5-0.1 mg tab [abigale lo]",
+      "rxcui": "2706647",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 189
+    },
+    {
+      "drug_name": "aimovig 70 mg/ml soln a-inj [aimovig]",
+      "rxcui": "2045638",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 47
+    },
+    {
+      "drug_name": "alomide 0.1 % solution [alomide]",
+      "rxcui": "206792",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 360
+    },
+    {
+      "drug_name": "adalimumab-aaty (1 pen) 80 mg/0.8ml aut-ij kit [adalimumab-aaty (1 pen)]",
+      "rxcui": "2668487",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 217
+    },
+    {
+      "drug_name": "acamprosate calcium 333 mg tab dr [acamprosate calcium]",
+      "rxcui": "835726",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 14
+    },
+    {
+      "drug_name": "anoro ellipta 62.5-25 mcg/act aer pow ba [anoro ellipta]",
+      "rxcui": "1487528",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 374
+    },
+    {
+      "drug_name": "alora 0.025 mg/24hr patch tw [alora]",
+      "rxcui": "486155",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 187
+    },
+    {
+      "drug_name": "adalimumab-aaty (2 pen) 40 mg/0.4ml aut-ij kit [adalimumab-aaty (2 pen)]",
+      "rxcui": "2639651",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 217
+    },
+    {
+      "drug_name": "acarbose 100 mg tab [acarbose]",
+      "rxcui": "199150",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 97
+    },
+    {
+      "drug_name": "apretude 600 mg/3ml susp [apretude]",
+      "rxcui": "2588080",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 87
+    },
+    {
+      "drug_name": "alora 0.075 mg/24hr patch tw [alora]",
+      "rxcui": "1149645",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 187
+    },
+    {
+      "drug_name": "adalimumab-adaz 10 mg/0.1ml soln prsyr [adalimumab-adaz]",
+      "rxcui": "2641644",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 218
+    },
+    {
+      "drug_name": "acarbose 25 mg tab [acarbose]",
+      "rxcui": "200132",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [],
+      "pdf_page": 97
+    },
+    {
+      "drug_name": "arnuity ellipta 100 mcg/act aer pow ba [arnuity ellipta]",
+      "rxcui": "1547660",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [],
+      "pdf_page": 364
+    }
+  ],
+  "not_matching_drugs": [
+    {
+      "drug_name": "atazanavir sulfate 150 mg cap [atazanavir sulfate]",
+      "rxcui": "402246",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "tier"
+      ],
+      "pdf_page": 92
+    },
+    {
+      "drug_name": "ethacrynic acid 25 mg tab [ethacrynic acid]",
+      "rxcui": "1251903",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "pa"
+      ],
+      "pdf_page": 139
+    },
+    {
+      "drug_name": "azelastine hcl 0.05 % solution [azelastine hcl]",
+      "rxcui": "860805",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "st"
+      ],
+      "pdf_page": 360
+    },
+    {
+      "drug_name": "ajovy 225 mg/1.5ml soln a-inj [ajovy]",
+      "rxcui": "2287905",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 47
+    },
+    {
+      "drug_name": "atazanavir sulfate 200 mg cap [atazanavir sulfate]",
+      "rxcui": "402247",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "tier"
+      ],
+      "pdf_page": 92
+    },
+    {
+      "drug_name": "fluorouracil 5 % solution [fluorouracil]",
+      "rxcui": "310380",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "pa"
+      ],
+      "pdf_page": 162
+    },
+    {
+      "drug_name": "bepotastine besilate 1.5 % solution [bepotastine besilate]",
+      "rxcui": "863038",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "st"
+      ],
+      "pdf_page": 360
+    },
+    {
+      "drug_name": "ajovy 225 mg/1.5ml soln prsyr [ajovy]",
+      "rxcui": "2056700",
+      "json": {
+        "tier": 2,
+        "tier_label": "PREFERRED-BRAND",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 2,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 47
+    },
+    {
+      "drug_name": "atazanavir sulfate 300 mg cap [atazanavir sulfate]",
+      "rxcui": "664741",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "tier"
+      ],
+      "pdf_page": 92
+    },
+    {
+      "drug_name": "furoscix 80 mg/10ml cart kit [furoscix]",
+      "rxcui": "2621028",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "pa",
+        "ql"
+      ],
+      "pdf_page": 139
+    },
+    {
+      "drug_name": "epinastine hcl 0.05 % solution [epinastine hcl]",
+      "rxcui": "860654",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": true,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "st"
+      ],
+      "pdf_page": 360
+    },
+    {
+      "drug_name": "almotriptan malate 12.5 mg tab [almotriptan malate]",
+      "rxcui": "284205",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 48
+    },
+    {
+      "drug_name": "cresemba 186 mg cap [cresemba]",
+      "rxcui": "1608333",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 3,
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "tier"
+      ],
+      "pdf_page": 45
+    },
+    {
+      "drug_name": "furosemide 80 mg tab [furosemide]",
+      "rxcui": "197732",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "pa"
+      ],
+      "pdf_page": 140
+    },
+    {
+      "drug_name": "almotriptan malate 6.25 mg tab [almotriptan malate]",
+      "rxcui": "284204",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 48
+    },
+    {
+      "drug_name": "cresemba 74.5 mg cap [cresemba]",
+      "rxcui": "2623472",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "stored": {
+        "tier": 3,
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "mismatched_fields": [
+        "tier"
+      ],
+      "pdf_page": 45
+    },
+    {
+      "drug_name": "hyftor 0.2 % gel [hyftor]",
+      "rxcui": "2596869",
+      "json": {
+        "tier": 3,
+        "tier_label": "NON-PREFERRED-BRAND",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 3,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 3,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "pa",
+        "ql"
+      ],
+      "pdf_page": 162
+    },
+    {
+      "drug_name": "alunbrig 90 & 180 mg tab thpk [alunbrig]",
+      "rxcui": "1988786",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "ql"
+      ],
+      "pdf_page": 56
+    },
+    {
+      "drug_name": "darunavir 600 mg tab [darunavir]",
+      "rxcui": "670026",
+      "json": {
+        "tier": 1,
+        "tier_label": "GENERIC",
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "pdf": {
+        "tier": 2,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 1,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "tier"
+      ],
+      "pdf_page": 92
+    },
+    {
+      "drug_name": "lasix onyu 80 mg/2.67ml cart kit [lasix onyu]",
+      "rxcui": "2725546",
+      "json": {
+        "tier": 4,
+        "tier_label": "SPECIALTY",
+        "pa": true,
+        "st": false,
+        "ql": false
+      },
+      "pdf": {
+        "tier": 4,
+        "pa": false,
+        "st": false,
+        "ql": true
+      },
+      "stored": {
+        "tier": 4,
+        "pa": true,
+        "st": false,
+        "ql": true
+      },
+      "mismatched_fields": [
+        "pa",
+        "ql"
+      ],
+      "pdf_page": 140
+    }
+  ]
+}

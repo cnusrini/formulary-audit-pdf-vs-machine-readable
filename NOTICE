@@ -7,4 +7,6 @@ see data/LICENSE.txt. Schemas under src/ remain available under Apache-2.0.
 
 RxNorm and CMS are referenced to describe the input contract. This project is
 not affiliated with or endorsed by NLM, CMS, or any insurer. No issuer source
-documents or real issuer drug records are bundled with version 0.1.0.
+documents are redistributed. Version 0.2.0 includes user-supplied, producer-derived
+two-source sample exports under data/payer_samples/; those files retain their
+source rights and are excluded from the project's CC BY grant.

@@ -1,6 +1,6 @@
 {
   "title": "Formulary audit",
-  "description": "A versioned DuckDB engine for normalized three-source formulary consistency audits. Initial implementation with invented examples; no verified payer results.",
+  "description": "A versioned DuckDB engine for normalized three-source formulary consistency audits, with invented examples and 150 producer-supplied two-source samples. Independent payer verification and research results remain pending. Supplied sample files retain their source rights.",
   "upload_type": "software",
   "creators": [{"name": "Formulary audit contributors"}],
   "license": "Apache-2.0",

@@ -1,5 +1,13 @@
 # Dataset status
 
+Three real, producer-supplied two-source sample exports are now preserved under
+`data/payer_samples/`: BSW TX 2026, Harbor TX 2027, and AvMed standard FL 2027.
+Each has 30 matching and 20 nonmatching selected records (150 total), plus
+producer aggregates and processing notes. They are not independently hand-verified
+or policy-backed and do not replace the planned research fixture. Their supplied
+aggregate percentages use the PDF/JSON intersection and are not engine results.
+See that directory's README for source reconstruction and licensing limitations.
+
 No real, hand-verified research dataset ships in version 0.1.0.
 
 The 39 example units (13 per payer label), additional unmapped rows, and

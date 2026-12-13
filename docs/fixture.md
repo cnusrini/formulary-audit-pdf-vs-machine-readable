@@ -1,9 +1,14 @@
 # Fixture protocol
 
-Version 0.1.0 ships only a 39-unit invented example. It tests software behavior;
+The correctness fixture in version 0.2.0 is a 39-unit invented example. It tests software behavior;
 it is not a payer dataset, prevalence sample, or upstream producer validation.
 CI checks all five field labels, primary outcomes, and matched flags against
 independently specified expectations.
+
+The additional 150 selected producer records in `data/payer_samples/` are loaded
+into separate analysis tables. Their supplied values and labels can be checked
+for internal agreement, but they are not independent hand verification and do
+not replace the planned research fixture described below.
 
 The planned research fixture is 20 matches and 20 mismatches per payer, 120
 total. It does not exist yet. Report any shortfall; never manufacture records.
