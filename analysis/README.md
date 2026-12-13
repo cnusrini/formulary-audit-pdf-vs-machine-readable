@@ -4,11 +4,17 @@ Rebuild a fresh local DuckDB database from the committed JSON files:
 
 ```sh
 formulary-audit import-payer-samples data/payer_samples --db analysis/payer_samples.duckdb
+formulary-audit sample-report analysis/payer_samples.duckdb --out results/payer-review
 ```
 
 Existing database paths are rejected to prevent accidental replacement. Choose a
 different path for another snapshot. The generated DB is ignored by Git; source
 files, checksums, loader, and queries are committed so it can be recreated.
+
+For the already loaded database, run only `sample-report`. Start with
+`results/payer-review/report.md`; the companion drug-level CSV contains source
+URLs, PDF pages, and the compared values. The report opens the DB read-only.
+See `docs/reviewer-guide.md` for the short source-code reading order.
 
 ```python
 import duckdb

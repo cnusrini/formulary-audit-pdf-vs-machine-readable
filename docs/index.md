@@ -5,6 +5,7 @@ Formulary audit checks consistency among normalized source records at
 or establish clinical correctness. Start with the repository README to install
 and run the invented example.
 
+- [Reviewer walkthrough](reviewer-guide.md): loaded data to readable results and source code.
 - [Schema](schema.md): five tables and relational checks.
 - [Rules](match-rules.md): comparisons and denominators.
 - [CLI and API](cli.md): commands and database access.

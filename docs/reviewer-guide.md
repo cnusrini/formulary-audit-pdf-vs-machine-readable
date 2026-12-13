@@ -1,0 +1,70 @@
+# Reviewer walkthrough
+
+Start with the supplied payer data. The complete path is a local JSON import,
+SQL comparison, and a read-only report. No cloud account, download pipeline,
+model, or web application is required.
+
+## Run the supplied data
+
+From a fresh checkout and a Python 3.11–3.13 environment:
+
+```sh
+python -m pip install .
+formulary-audit import-payer-samples data/payer_samples --db analysis/payer_samples.duckdb
+formulary-audit sample-report analysis/payer_samples.duckdb --out results/payer-review
+```
+
+If the database is already loaded, run only the second command. Use a fresh
+output directory for each report. Read `results/payer-review/report.md` and
+inspect any row in `drug_comparisons.csv` against the corresponding original
+JSON record, using payer, filename, and RxNorm ID. Source URLs and PDF pages
+are included as evidence pointers; the software does not fetch or verify them.
+
+The 150 selected records have 30 equal and 20 differing PDF/JSON comparisons
+per payer. Their supplied group and field labels agree with the supplied values.
+This demonstrates internal consistency of the exports, not independent source
+accuracy. The sample was selected to contain those groups; its fractions are
+not prevalence estimates.
+
+## Read the implementation in this order
+
+1. `src/formulary_audit/engine/sql/samples.sql`: tables, four field comparisons,
+   exact equality, and payer aggregation. No weighting, fuzzy matching, or
+   model decisions are hidden in the Python layer.
+2. `src/formulary_audit/samples.py`: validates the JSON, preserves original
+   records and hashes, loads parameters into DuckDB, and runs that SQL file.
+3. `src/formulary_audit/reports/samples.py`: opens the existing DB read-only,
+   selects results and evidence, and writes a Markdown report plus CSVs.
+4. `tests/test_samples.py`: supplied data checks, deliberate disagreements,
+   invalid inputs, and read-only report regression tests.
+
+These are ordinary Python functions and SQL statements. There is no plugin
+framework, ORM, background service, or separate database server. The existing
+CLI is a thin wrapper; report writers are shared with the normalized audit.
+
+## Understand the outputs
+
+`payer_summary.csv` and `drug_comparisons.csv` are computed from the selected
+records. `supplied_population.csv` contains the producer's existing aggregate
+claims using a PDF/JSON intersection denominator. They cannot be regenerated
+from the selected records and are intentionally separate. `provenance.json`
+records input hashes, original import metadata, and report versions.
+
+Normalized tier 0 and AvMed's printed PDF tier 9 are preserved separately.
+The producer's `stored` values are not a third independent source. Policy
+documents, explicit coverage flags, and capture dates are not available here.
+
+## Review the three-source engine separately
+
+The reusable three-source engine is already implemented for complete normalized
+inputs. Read `docs/match-rules.md`, then the three numbered SQL files under
+`src/formulary_audit/engine/sql/`. Its tests include all comparison truth tables
+and a labeled invented demo. Run:
+
+```sh
+formulary-audit fixture check examples/synthetic
+```
+
+Do not feed the incomplete supplied samples into that contract by inventing
+coverage, policy, or capture-date values. Independent hand verification and
+complete applicable source exports remain requirements for the paper's study.

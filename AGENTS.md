@@ -8,6 +8,12 @@
 - Push feature branches to the repository's remote and open pull requests targeting `dev`.
 - Do not merge pull requests unless the user explicitly authorizes merging.
 
+## Keep the implementation easy to review
+
+- Prefer explicit SQL and small Python functions with a short input-to-result reading path.
+- Reuse the existing CLI, validators and report writers. Add dependencies, services or abstraction layers only when they are necessary for the requested behavior.
+- Keep the reviewer walkthrough current and provide reproducible commands and source evidence for reported results.
+
 ## Keep the build guide and SoftwareX paper aligned
 
 - The user requires both Word documents to be maintained alongside project changes:

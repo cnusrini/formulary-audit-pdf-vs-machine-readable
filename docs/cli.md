@@ -1,5 +1,12 @@
 # CLI and Python API
 
+`formulary-audit sample-report analysis/payer_samples.duckdb --out results/payer-review`
+reads the loaded sample database without modifying it and writes `report.md`,
+`payer_summary.csv`, `drug_comparisons.csv`, `supplied_population.csv`, and
+`provenance.json`. Use a new report directory. Input hashes and both import and
+report versions are retained. Read the reviewer walkthrough before interpreting
+the supplied population aggregates as research results.
+
 `formulary-audit import-payer-samples data/payer_samples --db analysis/payer_samples.duckdb`
 loads supplied two-source sample JSON into separate analysis tables and prints a
 hash inventory and calculated sample counts. This is not the five-table engine

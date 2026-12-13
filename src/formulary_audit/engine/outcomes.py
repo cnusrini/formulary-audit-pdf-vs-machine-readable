@@ -3,7 +3,7 @@
 
 from enum import StrEnum
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 SCHEMA_VERSION = "1.0.0"
 RULES_VERSION = "1.0.0"
 FIELDS = ("coverage", "tier", "pa", "st", "ql")

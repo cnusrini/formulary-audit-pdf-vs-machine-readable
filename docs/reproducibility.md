@@ -1,6 +1,6 @@
 # Reproducibility
 
-Version 0.2.0 has no independently verified payer results. These commands reproduce software checks
+Version 0.3.0 has no independently verified payer results. These commands reproduce software checks
 and the entirely invented demonstration:
 
 The supplied BSW, Harbor, and AvMed samples can separately be loaded with
@@ -9,6 +9,11 @@ This rebuilds the local analysis database from committed original JSON, preservi
 supplied population summaries separately from calculated sample-label checks.
 Checksums are under `data/payer_samples/SHA256SUMS`; no policy or coverage data is
 inferred. These are not the independent hand-verified fixture or full export.
+
+Once loaded, run `formulary-audit sample-report analysis/payer_samples.duckdb
+--out results/payer-review`. This read-only report contains selected-record
+statistics, drug evidence, separate supplied aggregate claims, and input hashes.
+See `reviewer-guide.md` for the concise source-code walkthrough.
 
 ```sh
 python -m venv .venv

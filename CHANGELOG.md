@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- Add a read-only `sample-report` command for the loaded payer database, producing
+  Markdown, payer/drug CSVs with source evidence, and provenance metadata.
+- Move sample definitions and comparison rules to one plain SQL file; preserve
+  the existing comparison semantics and public Python import function.
+- Add a short reviewer walkthrough from original input through SQL to results.
+- Reuse the existing CLI and output writers; add no runtime dependencies.
+
 ## 0.2.0
 
 - Preserve three supplied payer JSON exports: BSW TX 2026, Harbor TX 2027,

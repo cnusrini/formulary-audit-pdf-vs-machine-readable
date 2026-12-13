@@ -4,7 +4,7 @@ Compare normalized records from formulary PDFs, CMS `drugs.json`, and
 prior-authorization / step-therapy policy documents. A versioned DuckDB engine
 reports disagreements by **payer, formulary, and RxNorm ID**, with source evidence.
 
-**Status: v0.2.0, initial implementation with invented demonstrations and
+**Status: v0.3.0, initial implementation with invented demonstrations and
 150 producer-supplied payer sample records.** No independently verified payer fixture,
 producer validation, engine-derived prevalence results, journal
 submission, or DOI is claimed. Intended research payers are UnitedHealthcare,
@@ -13,6 +13,10 @@ White (TX 2026), Harbor Health (TX 2027), and AvMed standard (FL 2027); the fina
 three-source study cohort remains to be confirmed. The engine accepts other payer IDs.
 This tool checks
 source consistency; it does not establish clinical correctness or determine coverage.
+
+**Review the working analysis:** follow [the reviewer walkthrough](docs/reviewer-guide.md).
+The supplied-data path is one JSON loader, one SQL file, and one read-only report
+writer. No additional service or model is required.
 
 ## Install and run
 
@@ -80,9 +84,13 @@ or all required normalized engine fields. Load them into a separate analysis DB:
 
 ```sh
 formulary-audit import-payer-samples data/payer_samples --db analysis/payer_samples.duckdb
+formulary-audit sample-report analysis/payer_samples.duckdb --out results/payer-review
 ```
 
 This preserves original values, notes, URLs, hashes, tier 0 and printed tier 9.
+If the database is already loaded, run only `sample-report`. It creates a short
+Markdown summary, payer and drug-level CSVs, supplied population claims in a
+separate CSV, and provenance metadata. The database is opened read-only.
 It does not invent coverage or capture dates, or treat producer values as
 independent ground truth. See [analysis queries](analysis/README.md) and
 [sample provenance](data/payer_samples/README.md). The DB is local and reproducible.

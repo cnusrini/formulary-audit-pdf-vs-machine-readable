@@ -23,6 +23,7 @@ from formulary_audit.reports.output import (
     write_audit,
     write_stats,
 )
+from formulary_audit.reports.samples import report_samples
 from formulary_audit.samples import import_samples
 
 app = typer.Typer(
@@ -74,6 +75,15 @@ def validate(folder: Path) -> None:
 def import_payer_samples(folder: Path, db: Annotated[Path, typer.Option("--db")]) -> None:
     """Load supplied two-source JSON samples into separate DuckDB analysis tables."""
     typer.echo(json.dumps(import_samples(folder, db), indent=2))
+
+
+@app.command()
+@guarded
+def sample_report(db: Path, out: Annotated[Path, typer.Option("--out")]) -> None:
+    """Review loaded payer samples: read-only database to Markdown, CSV, and provenance."""
+    report = report_samples(db, out)
+    total = sum(row["sample_units"] for row in report["payer_summary"])
+    typer.echo(f"Wrote review of {total} selected records to {out / 'report.md'}")
 
 
 @app.command()

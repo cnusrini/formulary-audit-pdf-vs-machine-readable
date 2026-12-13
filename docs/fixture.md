@@ -1,6 +1,6 @@
 # Fixture protocol
 
-The correctness fixture in version 0.2.0 is a 39-unit invented example. It tests software behavior;
+The correctness fixture in version 0.3.0 is a 39-unit invented example. It tests software behavior;
 it is not a payer dataset, prevalence sample, or upstream producer validation.
 CI checks all five field labels, primary outcomes, and matched flags against
 independently specified expectations.
