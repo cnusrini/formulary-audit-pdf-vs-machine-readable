@@ -1,0 +1,79 @@
+[
+  {
+    "sample_file": "avmed_std_fl_2027.json",
+    "source": "pdf",
+    "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/2027-individual-and-family-plan-formulary-standard.pdf",
+    "retrieved_at_utc": "2026-12-14T00:10:33.171148+00:00",
+    "http_status": 200,
+    "final_url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/2027-individual-and-family-plan-formulary-standard.pdf",
+    "content_type": "application/pdf",
+    "status": "retrieved",
+    "local_file": "export/source-review/2026-12-13/avmed_std_fl_2027.pdf",
+    "bytes": 1793734,
+    "sha256": "fd1cece5364abf1d30b2435e0d99b4a85e1ba236c5ba463cb5d66d54c8e88416"
+  },
+  {
+    "sample_file": "avmed_std_fl_2027.json",
+    "source": "json",
+    "url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/2027-esi-standard-plan-formulary.json",
+    "retrieved_at_utc": "2026-12-14T00:10:33.171760+00:00",
+    "http_status": 200,
+    "final_url": "https://shc-p-001.sitecorecontenthub.cloud/api/public/content/2027-esi-standard-plan-formulary.json",
+    "content_type": "application/octet-stream",
+    "status": "retrieved",
+    "local_file": "export/source-review/2026-12-13/avmed_std_fl_2027.drugs.json",
+    "bytes": 11784718,
+    "sha256": "957e7d9f3741b53c9ac4b6fcfa3e28ca69fd25ef8dc59c272efb29078988228c",
+    "json_root_type": "list",
+    "json_records": 3668
+  },
+  {
+    "sample_file": "bsw_tx_2026.json",
+    "source": "pdf",
+    "url": "https://wadcdnstorageprod.blob.core.windows.net/bswhp/Formulary/Essential-Health-Benefits-Formulary-26.pdf",
+    "retrieved_at_utc": "2026-12-14T00:10:33.171822+00:00",
+    "http_status": 200,
+    "final_url": "https://wadcdnstorageprod.blob.core.windows.net/bswhp/Formulary/Essential-Health-Benefits-Formulary-26.pdf",
+    "content_type": "application/pdf",
+    "status": "retrieved",
+    "local_file": "export/source-review/2026-12-13/bsw_tx_2026.pdf",
+    "bytes": 6302139,
+    "sha256": "0dd430477a1ff36c88aa055dc1b3abf75bdb219d97b0bb5272926285840606bb"
+  },
+  {
+    "sample_file": "bsw_tx_2026.json",
+    "source": "json",
+    "url": "https://my.firstcare.com/ApiGatewayApi/api/CmsDocument/swhp/drugs.json",
+    "retrieved_at_utc": "2026-12-14T00:10:33.171863+00:00",
+    "status": "not_retrieved",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "sample_file": "harbor_tx_2027.json",
+    "source": "pdf",
+    "url": "https://assets.harborhealth.com/cms/IFP_Formulary_PY_2027_PDF_244986350e.pdf",
+    "retrieved_at_utc": "2026-12-14T00:10:33.171899+00:00",
+    "http_status": 200,
+    "final_url": "https://assets.harborhealth.com/cms/IFP_Formulary_PY_2027_PDF_244986350e.pdf",
+    "content_type": "application/pdf",
+    "status": "retrieved",
+    "local_file": "export/source-review/2026-12-13/harbor_tx_2027.pdf",
+    "bytes": 5428513,
+    "sha256": "e026d53665dcab9dae944faa245b436934496b48ad30d8397338e6e95fb78d24"
+  },
+  {
+    "sample_file": "harbor_tx_2027.json",
+    "source": "json",
+    "url": "https://assets.harborhealth.com/qhp/mrf/drugs-2027.json",
+    "retrieved_at_utc": "2026-12-14T00:10:33.171931+00:00",
+    "http_status": 200,
+    "final_url": "https://assets.harborhealth.com/qhp/mrf/drugs-2027.json",
+    "content_type": "binary/octet-stream",
+    "status": "retrieved",
+    "local_file": "export/source-review/2026-12-13/harbor_tx_2027.drugs.json",
+    "bytes": 21484678,
+    "sha256": "3b0c8db456b11965e38947b457e7ebbb962494b49a5672af6e060fc5bfefc57f",
+    "json_root_type": "list",
+    "json_records": 4092
+  }
+]
