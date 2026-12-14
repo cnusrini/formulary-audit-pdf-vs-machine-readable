@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "formulary-audit"
 version = "0.3.0"
 description = "Reproducible three-source consistency audits of normalized formulary data"
+authors = [{name = "Srinivas Babu Ratnam", email = "cnu.srini@gmail.com"}]
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"

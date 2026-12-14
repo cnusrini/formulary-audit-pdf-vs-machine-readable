@@ -139,3 +139,7 @@ of source terms and rights.
 Use [CITATION.cff](CITATION.cff) and include the version and repository URL. No
 DOI exists yet. Disclose Prior Ath's relationship to the project and its role as
 an input producer in resulting publications.
+
+Author: Srinivas Babu Ratnam, Harvard University. Contact: cnu.srini@gmail.com.
+The institution and contact details are supplied by the author; institutional
+endorsement is not claimed.

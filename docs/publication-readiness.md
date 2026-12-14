@@ -8,6 +8,19 @@ BSW TX 2026, Harbor TX 2027, and AvMed standard FL 2027. They do not include pol
 records, source capture dates, or coverage flags, and are not independently
 verified. Final cohort selection and complete normalized exports remain open.
 
+The source URLs embedded in those files were checked on 13 December 2026.
+All three PDFs and the full AvMed (3,668 records) and Harbor (4,092 records)
+JSON exports were retrieved locally. The BSW JSON hostname did not resolve.
+The [retrieval manifest](source-review-2026-12-13.json) records UTC capture times,
+sizes and SHA-256 hashes. These snapshots have not been shown to match the
+producer's original capture. The sample `stored` values are producer output,
+not a separate policy source. Applicable PA/ST policy records and independent
+verification remain necessary for a real three-source study. Retrieved issuer
+files remain outside Git.
+
+Confirmed author metadata: Srinivas Babu Ratnam, Harvard University,
+cnu.srini@gmail.com. ORCID and the remaining declarations are pending.
+
 The initial implementation supplies a package, CLI/API, versioned SQL rules,
 validation, reports, evidence snapshots, invented examples, tests, CI, and docs.
 

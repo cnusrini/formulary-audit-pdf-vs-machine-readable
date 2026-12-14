@@ -7,4 +7,7 @@ license: Apache-2.0
 repository-code: "https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable"
 url: "https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable"
 authors:
-  - name: "Formulary audit contributors"
+  - family-names: "Ratnam"
+    given-names: "Srinivas Babu"
+    affiliation: "Harvard University"
+    email: "cnu.srini@gmail.com"
