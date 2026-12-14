@@ -16,4 +16,4 @@ table; every part must have required columns, including empty tables.
 Keep actual exports in ignored `export/` or outside this repository. Exclude
 credentials, private notebooks, internal identifiers, customer data, and
 proprietary fields. No downloader, PDF extractor, RxNorm mapper, or local CMS
-JSON converter ships in v0.1.0; the converter remains a scope decision.
+JSON converter ships in this version; the converter remains a scope decision.

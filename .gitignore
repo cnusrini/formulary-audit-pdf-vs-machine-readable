@@ -231,3 +231,6 @@ exports/
 *.duckdb.wal
 .DS_Store
 analysis/*_import.json
+
+# Local agent working notes are not project documentation
+/AGENTS.md

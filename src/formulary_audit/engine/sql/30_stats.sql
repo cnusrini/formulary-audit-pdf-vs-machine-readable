@@ -9,6 +9,12 @@ SELECT payer_id, min(plan_year) AS plan_year, count(DISTINCT formulary_id) AS fo
        count(*) FILTER (WHERE NOT matched) AS not_matched_n,
        round(100.0 * count(*) FILTER (WHERE NOT matched) /
              nullif(count(*) FILTER (WHERE matched IS NOT NULL), 0), 1) AS not_matched_pct,
+       matched_pct AS matched_pct_all_units,
+       count(*) FILTER (WHERE in_pdf AND in_json AND matched IS NOT NULL)
+           AS both_sources_units,
+       round(100.0 * count(*) FILTER (WHERE matched AND in_pdf AND in_json) /
+             nullif(count(*) FILTER (WHERE in_pdf AND in_json AND matched IS NOT NULL), 0), 1)
+           AS matched_pct_both_sources,
        count(*) FILTER (WHERE primary_outcome = 'MATCH_ALL3') AS match_all3_n,
        count(*) FILTER (WHERE primary_outcome = 'MATCH_POLICY_NA') AS match_policy_na_n,
        count(*) FILTER (WHERE policy_missing) AS policy_missing_n,

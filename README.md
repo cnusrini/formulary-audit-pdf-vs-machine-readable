@@ -4,23 +4,23 @@ Compare normalized records from formulary PDFs, CMS `drugs.json`, and
 prior-authorization / step-therapy policy documents. A versioned DuckDB engine
 reports disagreements by **payer, formulary, and RxNorm ID**, with source evidence.
 
-**Status: v0.3.1, initial implementation with invented demonstrations and
-150 producer-supplied payer sample records.** No independently verified payer fixture,
-producer validation, engine-derived prevalence results, journal
-submission, or DOI is claimed. Intended research payers are UnitedHealthcare,
-BCBS of Texas, and Cigna. Newly supplied two-source samples cover Baylor Scott &
-White (TX 2026), Harbor Health (TX 2027), and AvMed standard (FL 2027); these are supplementary import examples and are excluded from the planned
-UHC/BCBS Texas/Cigna three-source study. The engine accepts other payer IDs.
+**Status: v0.4.0 development revision; the planned research cohort is BSW TX 2026,
+Harbor TX 2027 and AvMed Standard FL 2027, with independent three-source verification still pending.**
+The supplied exports identify this cohort; their current selected records test the importer only.
+No real payer accuracy result, prevalence estimate, journal submission or DOI is claimed.
 This tool checks
 source consistency; it does not establish clinical correctness or determine coverage.
 
 **Reproduce the manuscript example:** follow [the synthetic walkthrough](docs/worked-example.md).
 
-**Review the supplementary sample import:** follow [the reviewer walkthrough](docs/reviewer-guide.md).
+**Review the supplied sample import:** follow [the reviewer walkthrough](docs/reviewer-guide.md).
 The supplied-data path is one JSON loader, one SQL file, and one read-only report
 writer. No additional service or model is required.
 
 ## Install and run
+
+Use new `synthetic-export` and `synthetic-results` directories each time; rename
+existing directories before repeating the commands. Outputs are never overwritten.
 
 Python 3.11–3.13 is the tested target. Install from a checkout; no PyPI release
 has been published yet.
@@ -34,12 +34,14 @@ formulary-audit demo --out synthetic-export
 formulary-audit validate synthetic-export
 formulary-audit run synthetic-export --out synthetic-results
 formulary-audit stats synthetic-results --format md,csv,json
-formulary-audit explain synthetic-results --payer cigna --rxnorm 1004
+formulary-audit explain synthetic-results --payer avmed_std_fl --rxnorm 1004
 formulary-audit fixture check synthetic-export
 ```
 
 The demo contains **39 invented units across three payer labels**. Drug names,
-numeric IDs, plan identifiers, and evidence URLs are fake. Expected unit and
+numeric IDs, plan identifiers, and evidence URLs are fake. The constructed
+27.3% default match share exercises outcome categories and is not meaningful
+as payer prevalence. Expected unit and
 field outcomes are manually specified independently of the engine. These commands
 also work from an installed wheel outside the source checkout. Audit execution
 requires no network or Databricks connection; installation needs dependencies.
@@ -80,7 +82,7 @@ input evidence; review them before sharing private data.
 
 ## Supplied payer samples
 
-The three original JSON exports are in `data/payer_samples/`. They contain
+The three publicly annotated JSON exports are in `data/payer_samples/`. They contain
 selected PDF/JSON comparisons and producer aggregates, without policy records
 or all required normalized engine fields. Load them into a separate analysis DB:
 
@@ -89,7 +91,11 @@ formulary-audit import-payer-samples data/payer_samples --db analysis/payer_samp
 formulary-audit sample-report analysis/payer_samples.duckdb --out results/payer-review
 ```
 
-This preserves original values, notes, URLs, hashes, tier 0 and printed tier 9.
+Numerical values, source URLs, tier 0 and printed tier 9 are retained. Internal
+producer wording was removed from public annotations; checksums identify these
+public copies. Reconstructed PDF PA/ST/QL flags are unknown in comparisons; raw
+reported flags remain available separately for parsing checks. Re-import into a
+new database for sample schema 2.0.0; older databases are not migrated in place.
 If the database is already loaded, run only `sample-report`. It creates a short
 Markdown summary, payer and drug-level CSVs, supplied population claims in a
 separate CSV, and provenance metadata. The database is opened read-only.
@@ -105,7 +111,7 @@ from formulary_audit import Audit
 with Audit.from_dir("synthetic-export") as audit:
     units = audit.units()  # pandas DataFrame
     stats = audit.payer_stats()  # pandas DataFrame
-    evidence = audit.explain("cigna", "1004")
+    evidence = audit.explain("avmed_std_fl", "1004")
     arrow = audit.con.sql("SELECT * FROM unit_result").to_arrow_table()
 ```
 
@@ -125,7 +131,8 @@ mkdocs build --strict
 python -m build
 ```
 
-See [reproducibility](docs/reproducibility.md), [fixture protocol](docs/fixture.md),
+See [the review response](docs/reproducibility-status.md),
+[reproducibility](docs/reproducibility.md), [fixture protocol](docs/fixture.md),
 and [publication readiness](docs/publication-readiness.md). Work on feature
 branches from `dev` and open pull requests into `dev`. `main` holds reviewed
 release code. Feature branches do not publish releases automatically.

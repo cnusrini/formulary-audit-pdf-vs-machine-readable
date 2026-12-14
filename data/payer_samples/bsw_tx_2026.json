@@ -6,12 +6,12 @@
   "pdf_source": {
     "source_document_id": "DOC-566E1909-9F66-41FE-9B29-548493E13631",
     "url": "https://wadcdnstorageprod.blob.core.windows.net/bswhp/Formulary/Essential-Health-Benefits-Formulary-26.pdf",
-    "url_note": "raw.source_document.source_url is blank for BSW; URL taken from the BSW load records on the box"
+    "url_note": "Public source URL supplied by the producer; original capture not independently verified."
   },
   "json_source": {
     "source_document_id": "DOC-9B118F35-2A2F-42D6-8CAE-EA3AA4B6177A",
     "url": "https://my.firstcare.com/ApiGatewayApi/api/CmsDocument/swhp/drugs.json",
-    "url_note": "raw.source_document.source_url is blank for BSW; URL taken from the BSW load records on the box"
+    "url_note": "Public source URL supplied by the producer; original capture not independently verified."
   },
   "summary": {
     "total_drugs_in_both_pdf_and_json": 3958,
@@ -38,11 +38,11 @@
     }
   },
   "notes": [
-    "Source: formulary.silver.drug_coverage (live, read-only). A drug present in both sources is one row with candidate_id MRJSON-* whose source_text contains \"|| PDL p.\".",
-    "json values are read from the drugs.json text stored in source_text; JSON tier labels are mapped to tier numbers (GENERIC=1, PREFERRED-BRAND=2, NON-PREFERRED-BRAND=3, SPECIALTY/SPECIALTY-DRUGS=4, ZERO-COST-SHARE-PREVENTIVE-DRUGS=0).",
-    "pdf values: silver stores no separate PDF columns. The PDF tier is read from the PDL text in source_text; where the loader recorded a difference it is taken from the \"checks:\" text. PDF PA/ST/QL equal the JSON value unless the \"checks:\" text records \"JSON x vs PDF y\". This reproduces the loader's parsed PDF flags.",
-    "stored values are the tier/PA/ST/QL currently in silver after the load rules were applied.",
-    "Drugs are picked deterministically: ordered by drug_name and spread round-robin across JSON tiers (matching) or across mismatch type tier, PA, ST, QL (not matching)."
+    "Values derive from a producer-normalized formulary export; they are not independently verified source transcriptions.",
+    "JSON tier labels were mapped by the producer to numeric labels; these are not engine ordinal ranks.",
+    "The producer reported PDF tiers from formulary text. PDF PA/ST/QL were copied from JSON unless a recorded producer difference was available. These flags are reconstructed and must not be treated as independently extracted PDF values.",
+    "Stored values are producer outputs after processing, not a policy source.",
+    "Selection was deterministic by drug name, spread across tiers for matching examples and disagreement types for nonmatching examples; this is not a random sample."
   ],
   "matching_drugs": [
     {
@@ -68,7 +68,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 115
+      "pdf_page": 115,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "advair hfa 115-21 mcg/act aerosol",
@@ -93,7 +94,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 359
+      "pdf_page": 359,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "acetaminophen-codeine 300-30 mg/12.5ml solution",
@@ -118,7 +120,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 23
+      "pdf_page": 23,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "1 ml epoetin alfa-epbx 10000 unt/ml injection [retacrit]",
@@ -143,7 +146,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 119
+      "pdf_page": 119,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml heparin sodium, porcine 10000 unt/ml injection",
@@ -168,7 +172,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 115
+      "pdf_page": 115,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "advair hfa 230-21 mcg/act aerosol",
@@ -193,7 +198,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 359
+      "pdf_page": 359,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "addyi 100 mg tab",
@@ -218,7 +224,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 200
+      "pdf_page": 200,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "abiraterone acetate 250 mg tab",
@@ -243,7 +250,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 61
+      "pdf_page": 61,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml heparin sodium, porcine 10000 unt/ml prefilled syringe",
@@ -268,7 +276,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 115
+      "pdf_page": 115,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "advair hfa 45-21 mcg/act aerosol",
@@ -293,7 +302,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 359
+      "pdf_page": 359,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "alendronate sodium 5 mg tab",
@@ -318,7 +328,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 250
+      "pdf_page": 250,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "abiraterone acetate 500 mg tab",
@@ -343,7 +354,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 61
+      "pdf_page": 61,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "1 ml heparin sodium, porcine 1000 unt/ml injection",
@@ -368,7 +380,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 115
+      "pdf_page": 115,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "aimovig 140 mg/ml soln a-inj",
@@ -393,7 +406,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 165
+      "pdf_page": 165,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "alocril 2 % solution",
@@ -418,7 +432,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 346
+      "pdf_page": 346,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "acthar 80 unit/ml gel",
@@ -443,7 +458,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 201
+      "pdf_page": 201,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "1 ml heparin sodium, porcine 10000 unt/ml injection",
@@ -468,7 +484,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 115
+      "pdf_page": 115,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "aimovig 70 mg/ml soln a-inj",
@@ -493,7 +510,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 165
+      "pdf_page": 165,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "alomide 0.1 % solution",
@@ -518,7 +536,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 346
+      "pdf_page": 346,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "actimmune 100 mcg/0.5ml solution",
@@ -543,7 +562,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 238
+      "pdf_page": 238,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "1 ml heparin sodium, porcine 5000 unt/ml cartridge",
@@ -568,7 +588,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 115
+      "pdf_page": 115,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "anoro ellipta 62.5-25 mcg/act aer pow ba",
@@ -593,7 +614,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 359
+      "pdf_page": 359,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "alora 0.025 mg/24hr patch tw",
@@ -618,7 +640,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 206
+      "pdf_page": 206,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "adalimumab-aaty (1 pen) 80 mg/0.8ml aut-ij kit",
@@ -643,7 +666,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 238
+      "pdf_page": 238,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "1 ml heparin sodium, porcine 5000 unt/ml injection",
@@ -668,7 +692,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 115
+      "pdf_page": 115,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "apretude 600 mg/3ml susp",
@@ -693,7 +718,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 94
+      "pdf_page": 94,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "alora 0.075 mg/24hr patch tw",
@@ -718,7 +744,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 206
+      "pdf_page": 206,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "adalimumab-aaty (2 pen) 40 mg/0.4ml aut-ij kit",
@@ -743,7 +770,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 238
+      "pdf_page": 238,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "abacavir sulfate 20 mg/ml solution",
@@ -768,7 +796,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 96
+      "pdf_page": 96,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "aptiom 200 mg tab",
@@ -793,7 +822,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 46
+      "pdf_page": 46,
+      "pdf_flags_origin": "producer_reconstructed"
     }
   ],
   "not_matching_drugs": [
@@ -822,7 +852,8 @@
       "mismatched_fields": [
         "tier"
       ],
-      "pdf_page": 352
+      "pdf_page": 352,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "hympavzi 150 mg/ml soln a-inj",
@@ -850,7 +881,8 @@
         "pa",
         "ql"
       ],
-      "pdf_page": 123
+      "pdf_page": 123,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "afirmelle 0.1-20 mg-mcg tab",
@@ -877,7 +909,8 @@
       "mismatched_fields": [
         "st"
       ],
-      "pdf_page": 206
+      "pdf_page": 206,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml sumatriptan 12 mg/ml auto-injector",
@@ -904,7 +937,8 @@
       "mismatched_fields": [
         "ql"
       ],
-      "pdf_page": 167
+      "pdf_page": 167,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "amoxicillin-pot clavulanate er 1000-62.5 mg tab er 12h",
@@ -931,7 +965,8 @@
       "mismatched_fields": [
         "tier"
       ],
-      "pdf_page": 37
+      "pdf_page": 37,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "kerendia 10 mg tab",
@@ -958,7 +993,8 @@
       "mismatched_fields": [
         "pa"
       ],
-      "pdf_page": 104
+      "pdf_page": 104,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "alclometasone dipropionate 0.05 % cream",
@@ -985,7 +1021,8 @@
       "mismatched_fields": [
         "st"
       ],
-      "pdf_page": 201
+      "pdf_page": 201,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml sumatriptan 12 mg/ml cartridge",
@@ -1012,7 +1049,8 @@
       "mismatched_fields": [
         "ql"
       ],
-      "pdf_page": 167
+      "pdf_page": 167,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "carbidopa-levodopa 10-100 mg tab disp",
@@ -1039,7 +1077,8 @@
       "mismatched_fields": [
         "tier"
       ],
-      "pdf_page": 91
+      "pdf_page": 91,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "kerendia 20 mg tab",
@@ -1066,7 +1105,8 @@
       "mismatched_fields": [
         "pa"
       ],
-      "pdf_page": 104
+      "pdf_page": 104,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "alclometasone dipropionate 0.05 % ointment",
@@ -1093,7 +1133,8 @@
       "mismatched_fields": [
         "st"
       ],
-      "pdf_page": 181
+      "pdf_page": 181,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "ajovy 225 mg/1.5ml soln a-inj",
@@ -1120,7 +1161,8 @@
       "mismatched_fields": [
         "ql"
       ],
-      "pdf_page": 165
+      "pdf_page": 165,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "carbidopa-levodopa 25-100 mg tab disp",
@@ -1147,7 +1189,8 @@
       "mismatched_fields": [
         "tier"
       ],
-      "pdf_page": 91
+      "pdf_page": 91,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "leucovorin calcium 15 mg tab",
@@ -1174,7 +1217,8 @@
       "mismatched_fields": [
         "pa"
       ],
-      "pdf_page": 67
+      "pdf_page": 67,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "altavera 0.15-30 mg-mcg tab",
@@ -1201,7 +1245,8 @@
       "mismatched_fields": [
         "st"
       ],
-      "pdf_page": 206
+      "pdf_page": 206,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "ajovy 225 mg/1.5ml soln prsyr",
@@ -1228,7 +1273,8 @@
       "mismatched_fields": [
         "ql"
       ],
-      "pdf_page": 165
+      "pdf_page": 165,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "carbidopa-levodopa 25-250 mg tab disp",
@@ -1255,7 +1301,8 @@
       "mismatched_fields": [
         "tier"
       ],
-      "pdf_page": 91
+      "pdf_page": 91,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "leucovorin calcium 25 mg tab",
@@ -1282,7 +1329,8 @@
       "mismatched_fields": [
         "pa"
       ],
-      "pdf_page": 67
+      "pdf_page": 67,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "amethyst 90-20 mcg tab",
@@ -1309,7 +1357,8 @@
       "mismatched_fields": [
         "st"
       ],
-      "pdf_page": 206
+      "pdf_page": 206,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "almotriptan malate 12.5 mg tab",
@@ -1336,7 +1385,8 @@
       "mismatched_fields": [
         "ql"
       ],
-      "pdf_page": 165
+      "pdf_page": 165,
+      "pdf_flags_origin": "producer_reconstructed"
     }
   ]
 }

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "formulary-audit"
-version = "0.3.1"
+version = "0.4.0"
 description = "Reproducible three-source consistency audits of normalized formulary data"
 authors = [{name = "Srinivas Babu Ratnam", email = "cnu.srini@gmail.com"}]
 readme = "README.md"
@@ -30,7 +30,7 @@ Documentation = "https://github.com/cnusrini/formulary-audit-pdf-vs-machine-read
 packages = ["src/formulary_audit"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/docs", "/examples", "/data", "/analysis", "/benchmarks", "/scripts", "/README.md", "/LICENSE", "/LICENSE.txt", "/NOTICE", "/CITATION.cff", "/CHANGELOG.md", "/CONTRIBUTING.md", "/pyproject.toml", "/mkdocs.yml"]
+include = ["/src", "/tests", "/docs", "/examples", "/data", "/analysis", "/benchmarks", "/scripts", "/README.md", "/LICENSE", "/LICENSE.txt", "/NOTICE", "/CITATION.cff", "/CHANGELOG.md", "/CONTRIBUTING.md", "/pyproject.toml", "/mkdocs.yml", "/requirements-lock.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

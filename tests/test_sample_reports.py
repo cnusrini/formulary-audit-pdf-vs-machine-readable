@@ -36,7 +36,7 @@ def test_report_preserves_database_and_reproduces_supplied_values(sample_db, tmp
     }
     assert len(report["payer_summary"]) == 3
     assert all(row["sample_units"] == 50 for row in report["payer_summary"])
-    assert all(row["computed_nonmatching_n"] == 20 for row in report["payer_summary"])
+    assert all(row["computed_matching_n"] == 0 for row in report["payer_summary"])
     with (out / "drug_comparisons.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))
     assert len(rows) == 150
@@ -46,7 +46,9 @@ def test_report_preserves_database_and_reproduces_supplied_values(sample_db, tmp
         assert row["pdf_url"] == doc["pdf_source"]["url"]
         assert int(row["pdf_page"]) == drug["pdf_page"]
         assert int(row["pdf_tier"]) == drug["pdf"]["tier"]
-        assert json.loads(row["computed_mismatched_fields"]) == drug["mismatched_fields"]
+        assert json.loads(row["stored_mismatched_fields"]) == drug["mismatched_fields"]
+        assert row["pdf_pa"] == row["pdf_st"] == row["pdf_ql"] == ""
+        assert row["pdf_flags_origin"] == "producer_reconstructed"
     assert any(r["pdf_tier_as_printed"] == "9" and r["pdf_tier"] == "0" for r in rows)
     meta = json.loads((out / "provenance.json").read_text())
     assert meta["report"]["report_package_version"] == __version__
@@ -80,8 +82,8 @@ def test_missing_database(tmp_path):
         ["null"],
         ["{}"],
         [{"sample_schema_version": "unsupported"}],
-        [{"sample_schema_version": "1.0.0", "files": None}],
-        [{"sample_schema_version": "1.0.0", "files": []}],
+        [{"sample_schema_version": "2.0.0", "files": None}],
+        [{"sample_schema_version": "2.0.0", "files": []}],
     ],
 )
 def test_invalid_metadata_fails_before_writing(sample_db, tmp_path, metadata):

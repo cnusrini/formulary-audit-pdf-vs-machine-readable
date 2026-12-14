@@ -30,22 +30,23 @@ def test_complete_cli(export, tmp_path):
     invoke(["run", export, "--out", output])
     invoke(["run", export, "--out", output], 2)
     invoke(["stats", output])
-    assert "Cigna" not in (output / "stats.md").read_text()  # stable payer IDs, no name guesses
+    assert "AvMed" not in (output / "stats.md").read_text()  # stable payer IDs, no name guesses
     snapshot = read_snapshot(output)
     assert len(snapshot["units"]) == 39
-    assert "input_sha256" in (output / "units.csv").read_text()
-    result = invoke(["explain", output, "--payer", "cigna", "--rxnorm", "1004"])
+    assert "input_sha256" not in (output / "units.csv").read_text()
+    assert snapshot["metadata"]["input_sha256"]
+    result = invoke(["explain", output, "--payer", "avmed_std_fl", "--rxnorm", "1004"])
     assert json.loads(result.output)["explanations"][0]["evidence"]["src_policy"]
     invoke(
         [
             "explain",
             output,
             "--payer",
-            "cigna",
+            "avmed_std_fl",
             "--rxnorm",
             "1004",
             "--formulary",
-            "cigna-SYNTHETIC",
+            "avmed_std_fl-SYNTHETIC",
         ]
     )
     invoke(["explain", output, "--payer", "bad", "--rxnorm", "1004"], 2)
@@ -58,7 +59,17 @@ def test_complete_cli(export, tmp_path):
         ["fixture", "producer-agreement", export, "--expected", export / "expected_outcomes.csv"], 0
     )
     strict = tmp_path / "strict"
-    invoke(["match", export, "--out", strict, "--policy-missing-as-mismatch", "--payers", "cigna"])
+    invoke(
+        [
+            "match",
+            export,
+            "--out",
+            strict,
+            "--policy-missing-as-mismatch",
+            "--payers",
+            "avmed_std_fl",
+        ]
+    )
     assert read_snapshot(strict)["payer_stats"][0]["matched_n"] == 2
     invoke(["stats", output, "--format", "xml"], 2)
     invoke(["stats", tmp_path / "absent"], 3)

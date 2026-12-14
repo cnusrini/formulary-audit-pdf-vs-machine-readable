@@ -10,4 +10,5 @@ nav:
   - Fixtures: fixture.md
   - Producers: producers.md
   - Reproducibility: reproducibility.md
+  - Review response: reproducibility-status.md
   - Publication readiness: publication-readiness.md

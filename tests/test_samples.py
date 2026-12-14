@@ -19,8 +19,11 @@ def test_supplied_sample_import(tmp_path):
     result = import_samples(source, db)
     assert len(result["metadata"]["files"]) == 3
     assert all(r["sample_units"] == 50 for r in result["sample_stats"])
-    assert all(r["computed_matching_n"] == 30 for r in result["sample_stats"])
-    assert all(r["computed_nonmatching_n"] == 20 for r in result["sample_stats"])
+    assert all(r["computed_matching_n"] == 0 for r in result["sample_stats"])
+    assert all(
+        r["computed_nonmatching_n"] + r["comparison_unknown_n"] == 50
+        for r in result["sample_stats"]
+    )
     assert all(r["group_label_disagreements"] == 0 for r in result["sample_stats"])
     assert all(r["field_label_disagreements"] == 0 for r in result["sample_stats"])
     with duckdb.connect(str(db), read_only=True) as con:
@@ -105,4 +108,4 @@ def test_inconsistent_labels_are_exposed_not_rewritten(tmp_path):
     result = import_samples(source, tmp_path / "labels.duckdb")
     row = result["sample_stats"][0]
     assert row["group_label_disagreements"] == row["field_label_disagreements"] == 1
-    assert row["supplied_matching_n"] == 30 and row["computed_matching_n"] == 29
+    assert row["supplied_matching_n"] == 30 and row["stored_matching_n"] == 29

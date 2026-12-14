@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - run: python -m pip install -e '.[dev,docs]'
+      - run: python -m pip install -c requirements-lock.txt -e '.[dev,docs]'
       - run: ruff check .
       - run: ruff format --check .
       - run: mypy
@@ -38,9 +38,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install -e '.[dev]'
+      - run: python -m pip install -c requirements-lock.txt -e '.[dev]'
       - run: pytest --cov --cov-report=term-missing
       - run: formulary-audit fixture check examples/synthetic
+      - name: Require provenance for any published research fixture
+        if: ${{ hashFiles('data/fixture/expected_outcomes.csv') != '' }}
+        run: formulary-audit fixture check data/fixture --require-provenance
   distribution:
     runs-on: ubuntu-latest
     steps:
@@ -48,18 +51,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install build
+      - run: python -m pip install -c requirements-lock.txt build
       - run: python -m build
       - name: Install and exercise built wheel outside checkout
         shell: bash
         run: |
           python -m venv "$RUNNER_TEMP/wheel-env"
-          "$RUNNER_TEMP/wheel-env/bin/python" -m pip install dist/*.whl
+          "$RUNNER_TEMP/wheel-env/bin/python" -m pip install -c requirements-lock.txt dist/*.whl
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/wheel-env/bin/formulary-audit" demo --out wheel-demo
           "$RUNNER_TEMP/wheel-env/bin/formulary-audit" fixture check wheel-demo
           "$RUNNER_TEMP/wheel-env/bin/formulary-audit" run wheel-demo --out wheel-results
-          "$RUNNER_TEMP/wheel-env/bin/formulary-audit" explain wheel-results --payer cigna --rxnorm 1004
+          "$RUNNER_TEMP/wheel-env/bin/formulary-audit" explain wheel-results --payer avmed_std_fl --rxnorm 1004
           "$RUNNER_TEMP/wheel-env/bin/formulary-audit" import-payer-samples "$GITHUB_WORKSPACE/data/payer_samples" --db wheel-payers.duckdb
           "$RUNNER_TEMP/wheel-env/bin/formulary-audit" sample-report wheel-payers.duckdb --out wheel-payer-review
       - uses: actions/upload-artifact@v4

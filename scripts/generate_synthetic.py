@@ -47,7 +47,7 @@ COLUMNS = {
 
 def generate() -> None:
     tables: dict[str, list[dict[str, object]]] = {key: [] for key in COLUMNS}
-    for payer, year in [("uhc", 2027), ("bcbstx", 2027), ("cigna", 2026)]:
+    for payer, year in [("bsw_tx", 2026), ("harbor_tx", 2027), ("avmed_std_fl", 2027)]:
         formulary, plan = f"{payer}-SYNTHETIC", f"{payer}-FAKE-PLAN"
         tables["plan_set"].append(
             dict(payer_id=payer, formulary_id=formulary, plan_id=plan, plan_year=year)
@@ -82,12 +82,18 @@ def generate() -> None:
             )
             pdf = {
                 **common,
-                "state": "AZ",
+                "state": "FL" if payer == "avmed_std_fl" else "TX",
                 "formulary_id": formulary,
                 "covered": True,
                 "tier_raw": "1",
             }
-            js = {**common, "state": "AZ", "plan_id": plan, "covered": True, "tier_raw": "1"}
+            js = {
+                **common,
+                "state": "FL" if payer == "avmed_std_fl" else "TX",
+                "plan_id": plan,
+                "covered": True,
+                "tier_raw": "1",
+            }
             pol = {
                 **common,
                 "formulary_id": None,

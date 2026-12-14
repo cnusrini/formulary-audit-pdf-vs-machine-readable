@@ -20,6 +20,8 @@ QUERIES = {
         SELECT c.payer, c.state, c.plan_year, c.plan_id, c.filename, c.rxnorm_id, c.drug_name,
                c.supplied_group, c.computed_match, c.computed_mismatched_fields,
                c.supplied_mismatched_fields, c.field_label_disagreement,
+               c.stored_mismatched_fields, c.stored_values_match, c.pdf_flags_origin,
+               c.reported_pdf_pa, c.reported_pdf_st, c.reported_pdf_ql,
                c.json_tier, c.json_tier_label, c.pdf_tier, c.pdf_tier_as_printed,
                c.json_pa, c.pdf_pa, c.json_st, c.pdf_st, c.json_ql, c.pdf_ql,
                c.pdf_page, p.document->>'$.source_document_id' AS pdf_document_id,
@@ -76,7 +78,7 @@ def report_samples(db: Path, out: Path) -> dict[str, Any]:
             }
             for row in rows
         ]
-        write_csv(out / f"{name}.csv", csv_rows, metadata)
+        write_csv(out / f"{name}.csv", csv_rows)
     write_json(out / "provenance.json", {"report": metadata, "source_import": imported})
 
     lines = [
@@ -87,12 +89,15 @@ def report_samples(db: Path, out: Path) -> dict[str, Any]:
         "The preselected 30/20 groups must not be interpreted as observed prevalence.",
         "PDF restriction flags were copied from JSON unless producer differences were recorded.",
         "This dependence can inflate agreement; independent verification is required.",
+        "Reconstructed or unverified PDF flags are NULL in comparisons; raw values are retained.",
+        "Stored-label checks only test parsing consistency and do not establish source accuracy.",
         "Population claims use the PDF/JSON intersection; the engine uses the eligible union.",
         "Selected-record counts below describe only the 50 supplied records per payer.",
         "",
-        "| Payer | Year | Samples | Equal | Different | Tier | PA | ST | QL |"
+        "| Payer | Year | Samples | Known equal | Known different | Unknown |"
+        " Stored equal (parsing only) | Tier | PA | ST | QL |"
         " Group label errors | Field label errors |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     keys = (
         "payer",
@@ -100,6 +105,8 @@ def report_samples(db: Path, out: Path) -> dict[str, Any]:
         "sample_units",
         "computed_matching_n",
         "computed_nonmatching_n",
+        "comparison_unknown_n",
+        "stored_matching_n",
         "tier_mismatch_n",
         "pa_mismatch_n",
         "st_mismatch_n",
@@ -114,6 +121,8 @@ def report_samples(db: Path, out: Path) -> dict[str, Any]:
         [
             "",
             "Field counts can overlap: one drug can differ on several fields.",
+            "Restriction difference counts use known values only; zero does not imply agreement.",
+            "The payer CSV also reports pa_unknown_n, st_unknown_n and ql_unknown_n.",
             "",
             "- `payer_summary.csv`: selected-record counts and label checks.",
             "- `drug_comparisons.csv`: every record, compared values, source URLs and PDF pages.",

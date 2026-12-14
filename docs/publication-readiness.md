@@ -1,14 +1,14 @@
 # Publication readiness
 
-Version 0.3.1 is an initial implementation, not a submission-ready research
+Version 0.4.0 (development) is an initial implementation, not a submission-ready research
 release. A directory layout alone does not establish SoftwareX acceptance.
 
 The repository now includes 150 selected producer-supplied PDF/JSON records from
 BSW TX 2026, Harbor TX 2027, and AvMed standard FL 2027. They do not include policy
 records, source capture dates, or coverage flags, and are not independently
-verified. The research cohort remains UHC, BCBS Texas and Cigna; complete
-normalized exports and independently checked policies remain open. The three
-supplied sample payers are supplementary import examples, excluded from that study.
+verified. The research cohort remains BSW TX 2026, Harbor TX 2027 and AvMed Standard FL 2027; complete
+normalized exports and independently checked policies remain open. The supplied sample payers define that study cohort; their selected rows remain
+importer examples until independently verified.
 
 The source URLs embedded in those files were checked on 13 December 2026.
 All three PDFs and the full AvMed (3,668 records) and Harbor (4,092 records)
