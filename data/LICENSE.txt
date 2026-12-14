@@ -6,16 +6,16 @@ Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
 Summary: https://creativecommons.org/licenses/by/4.0/
 
 Attribution: formulary-audit contributors, "Formulary audit data assets",
-version 0.1.0, https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable.
+this version, https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable.
 Indicate modifications and retain this notice when reusing data.
 
-Current example records are invented. No issuer documents or real payer drug
-records are redistributed. Future derived datasets need separate source-rights
+Current example records are invented. No issuer source documents are redistributed. Supplied producer drug
+comparisons are described separately below. Future derived datasets need separate source-rights
 and attribution review. Schemas copied to data/schema/ are also available under
 Apache-2.0 in src/formulary_audit/schema/json/. Python generators and other
 software remain under Apache-2.0.
 
-The producer files under data/payer_samples/ are preserved as supplied by the
-user. Their addition to this repository does not establish independent source
+The producer files under data/payer_samples/ retain the supplied numerical values with neutral public annotations and
+explicit origin labels. Their addition to this repository does not establish independent source
 verification or grant additional rights in underlying issuer content. This
 project does not apply a new CC BY license to those supplied files.

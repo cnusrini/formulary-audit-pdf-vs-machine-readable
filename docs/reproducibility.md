@@ -1,6 +1,6 @@
 # Reproducibility
 
-Version 0.3.1 has no independently verified payer results. These commands reproduce software checks
+Version 0.4.0 (development) has no independently verified payer results. These commands reproduce software checks
 and the entirely invented demonstration:
 
 The supplied BSW, Harbor, and AvMed samples can separately be loaded with
@@ -51,3 +51,21 @@ Commit verified publication outputs in `benchmarks/results/` with a manifest
 mapping manuscript numbers to commands. If full exports stay private, disclose
 that readers cannot reproduce their prevalence estimates. A public synthetic
 demo and small fixture do not remove that limitation.
+
+## Tested environment and reproducible bytes
+
+For the tested dependency set, install with
+`python -m pip install -c requirements-lock.txt -e ".[dev,docs]"`.
+The constraints record the tested Python 3.12 environment (including DuckDB
+1.5.6); CI verifies installation on Python 3.11–3.13 and Linux/macOS/Windows.
+For isolated builds use the same constraints through an absolute
+`PIP_CONSTRAINT` path. Supported dependency ranges remain in pyproject.toml.
+
+Use new output/database paths on every run, or rename previous ones. Never
+overwrite a completed snapshot during reproduction. CSV data bytes are stable
+across repeated identical inputs; audit.json and companion JSON files retain
+changing run metadata. Compare CSVs for results and JSON for provenance.
+
+The real research fixture is still pending. When it is published, CI runs
+`formulary-audit fixture check data/fixture --require-provenance`; this is not
+a claim that the current invented demo has independently verified evidence.

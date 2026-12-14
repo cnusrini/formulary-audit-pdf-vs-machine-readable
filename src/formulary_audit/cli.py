@@ -53,8 +53,22 @@ def guarded(function: F) -> F:
 
 @app.callback(invoke_without_command=True)
 def version(
-    rules_version: Annotated[bool, typer.Option("--rules-version", is_eager=True)] = False,
-    version: Annotated[bool, typer.Option("--version", is_eager=True)] = False,
+    rules_version: Annotated[
+        bool,
+        typer.Option(
+            "--rules-version",
+            is_eager=True,
+            help="Print rules version; no value required.",
+        ),
+    ] = False,
+    version: Annotated[
+        bool,
+        typer.Option(
+            "--version",
+            is_eager=True,
+            help="Print package version; no value required.",
+        ),
+    ] = False,
 ) -> None:
     if rules_version or version:
         typer.echo(RULES_VERSION if rules_version else __version__)
@@ -63,10 +77,10 @@ def version(
 
 @app.command()
 @guarded
-def validate(folder: Path) -> None:
+def validate(folder: Path, require_provenance: bool = False) -> None:
     """Validate all five tables and their relationships without running a match."""
     tables, _ = load_tables(folder)
-    validate_tables(tables)
+    validate_tables(tables, require_provenance=require_provenance)
     typer.echo("Valid normalized export: " + ", ".join(f"{k}={len(v)}" for k, v in tables.items()))
 
 
@@ -88,9 +102,11 @@ def sample_report(db: Path, out: Annotated[Path, typer.Option("--out")]) -> None
 
 @app.command()
 @guarded
-def load(folder: Path, db: Annotated[Path, typer.Option("--db")]) -> None:
+def load(
+    folder: Path, db: Annotated[Path, typer.Option("--db")], require_provenance: bool = False
+) -> None:
     """Validate, load, and create audit views in a new file-backed database."""
-    with Audit.from_dir(folder, db=db):
+    with Audit.from_dir(folder, db=db, require_provenance=require_provenance):
         typer.echo(f"Loaded and created audit views: {db}")
 
 
@@ -103,6 +119,7 @@ def run(
     db: Annotated[Path | None, typer.Option("--db")] = None,
     policy_missing_as_mismatch: bool = False,
     payers: str | None = None,
+    require_provenance: bool = False,
 ) -> None:
     """Validate, match, and write results and all reports in one operation."""
     if (out / "audit.json").exists():
@@ -110,6 +127,7 @@ def run(
     with Audit.from_dir(
         folder,
         db=db,
+        require_provenance=require_provenance,
         policy_missing_as_mismatch=policy_missing_as_mismatch,
         payers=payers.split(",") if payers is not None else None,
     ) as audit:
@@ -155,10 +173,17 @@ def demo(out: Annotated[Path, typer.Option("--out")]) -> None:
 @fixture_app.command("check")
 @guarded
 def fixture_check(
-    folder: Path, expected: Path | None = None, policy_missing_as_mismatch: bool = False
+    folder: Path,
+    expected: Path | None = None,
+    policy_missing_as_mismatch: bool = False,
+    require_provenance: bool = False,
 ) -> None:
     """Compare all unit and field outcomes to supplied expected_outcomes.csv labels."""
-    with Audit.from_dir(folder, policy_missing_as_mismatch=policy_missing_as_mismatch) as audit:
+    with Audit.from_dir(
+        folder,
+        policy_missing_as_mismatch=policy_missing_as_mismatch,
+        require_provenance=require_provenance,
+    ) as audit:
         result = compare_fixture(audit, expected or folder / "expected_outcomes.csv")
     typer.echo(json.dumps(result, indent=2))
     if not result["passed"]:

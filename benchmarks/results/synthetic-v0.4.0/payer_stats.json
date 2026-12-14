@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "package_version": "0.4.0",
+    "rules_version": "1.1.1",
+    "schema_version": "1.0.0",
+    "input_sha256": {
+      "src_pdf.csv": "1771d276bec041b7747a06d80388845b67a43bb729e69e976aa898e4a6fd79e4",
+      "src_json.csv": "b38caafd132fda265d788e8ea61f092fc953cc99fe2b18c1a1b93d8a90f82050",
+      "src_policy.csv": "de6610a98ac6dc57b2c275dfff6955fae5f3dc9f4b167f725ce2b2c66e44a8a6",
+      "plan_set.csv": "438d7e477f836eb71492be6eb4d3ed30cced9d6be7f89b96489284cf5b2f1f8d",
+      "tier_map.csv": "b2eb228b4ec62377dd8420373eeb21c9f8dd898fa2f02feced9e3150ac5a09cd"
+    },
+    "run_time_utc": "2026-12-14T03:14:10.105804+00:00",
+    "python_version": "3.12.14",
+    "duckdb_version": "1.5.6",
+    "policy_missing_as_mismatch": false,
+    "require_provenance": false,
+    "payers": [
+      "avmed_std_fl",
+      "bsw_tx",
+      "harbor_tx"
+    ]
+  },
+  "rows": [
+    {
+      "payer_id": "avmed_std_fl",
+      "plan_year": 2027,
+      "formularies": 1,
+      "total_units": 11,
+      "distinct_rxnorm_ids": 11,
+      "matched_n": 3,
+      "matched_pct": 27.3,
+      "not_matched_n": 8,
+      "not_matched_pct": 72.7,
+      "matched_pct_all_units": 27.3,
+      "both_sources_units": 9,
+      "matched_pct_both_sources": 33.3,
+      "match_all3_n": 1,
+      "match_policy_na_n": 1,
+      "policy_missing_n": 1,
+      "not_covered_both_n": 2,
+      "units_with_policy_n": 5
+    },
+    {
+      "payer_id": "bsw_tx",
+      "plan_year": 2026,
+      "formularies": 1,
+      "total_units": 11,
+      "distinct_rxnorm_ids": 11,
+      "matched_n": 3,
+      "matched_pct": 27.3,
+      "not_matched_n": 8,
+      "not_matched_pct": 72.7,
+      "matched_pct_all_units": 27.3,
+      "both_sources_units": 9,
+      "matched_pct_both_sources": 33.3,
+      "match_all3_n": 1,
+      "match_policy_na_n": 1,
+      "policy_missing_n": 1,
+      "not_covered_both_n": 2,
+      "units_with_policy_n": 5
+    },
+    {
+      "payer_id": "harbor_tx",
+      "plan_year": 2027,
+      "formularies": 1,
+      "total_units": 11,
+      "distinct_rxnorm_ids": 11,
+      "matched_n": 3,
+      "matched_pct": 27.3,
+      "not_matched_n": 8,
+      "not_matched_pct": 72.7,
+      "matched_pct_all_units": 27.3,
+      "both_sources_units": 9,
+      "matched_pct_both_sources": 33.3,
+      "match_all3_n": 1,
+      "match_policy_na_n": 1,
+      "policy_missing_n": 1,
+      "not_covered_both_n": 2,
+      "units_with_policy_n": 5
+    }
+  ]
+}

@@ -21,10 +21,10 @@ formulary-audit --rules-version
 formulary-audit demo --out synthetic-export
 formulary-audit validate synthetic-export
 formulary-audit load synthetic-export --db audit.duckdb
-formulary-audit match synthetic-export --out results --payers uhc,cigna
+formulary-audit match synthetic-export --out results --payers bsw_tx,avmed_std_fl
 formulary-audit run synthetic-export --out strict-results --policy-missing-as-mismatch
 formulary-audit stats results --format md,csv,json
-formulary-audit explain results --payer cigna --rxnorm 1004 --formulary cigna-SYNTHETIC
+formulary-audit explain results --payer avmed_std_fl --rxnorm 1004 --formulary avmed_std_fl-SYNTHETIC
 formulary-audit fixture check synthetic-export
 ```
 
@@ -50,15 +50,26 @@ query failure; 3 filesystem I/O failure.
 ```python
 from formulary_audit import Audit
 
-with Audit.from_dir("synthetic-export", payers=["uhc"]) as audit:
+with Audit.from_dir("synthetic-export", payers=["bsw_tx"]) as audit:
     units = audit.units()  # pandas DataFrame, includes excluded units
     stats = audit.payer_stats()
-    evidence = audit.explain("uhc", "1004", "uhc-SYNTHETIC")
+    evidence = audit.explain("bsw_tx", "1004", "bsw_tx-SYNTHETIC")
     mismatches = audit.records("payer_field_mismatches")
     arrow = audit.con.sql("SELECT * FROM unit_result").to_arrow_table()
 ```
 
 Use the context manager or `close()`. `audit.metadata` exposes hashes and runtime
 versions; `audit.con` provides DuckDB access. JSON evidence dates are ISO strings.
-CSV metadata repeats on data rows; empty CSV reports preserve full metadata in
-their companion JSON envelopes.
+Result CSVs are data-only and use stable LF line endings. Metadata, timestamps
+and hashes remain in audit.json and companion JSON envelopes (or provenance.json
+for sample reports), rather than being repeated on every CSV row.
+
+`python -m formulary_audit` supports the same CLI. `--version` and
+`--rules-version` need no values. `validate`, `load`, `run`/`match` and
+`fixture check` accept `--require-provenance`; the Python API accepts
+`require_provenance=True`. Strict mode requires HTTP(S) source URLs, SHA-256
+hashes and nonblank source versions on all source rows, plus pages on PDF and
+policy rows. Valid capture dates remain required by the input models. This is
+a structural evidence gate, not verification of the URL, hash or transcription.
+Failed file-backed SQL runs identify the retained diagnostic DB path and explain
+how to choose a new destination before retrying.
