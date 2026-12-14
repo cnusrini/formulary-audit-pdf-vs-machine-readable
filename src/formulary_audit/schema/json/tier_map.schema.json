@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "payer_id": {
+      "minLength": 1,
+      "pattern": ".*\\S.*",
+      "title": "Payer Id",
+      "type": "string"
+    },
+    "formulary_id": {
+      "minLength": 1,
+      "pattern": ".*\\S.*",
+      "title": "Formulary Id",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "pdf",
+        "json"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "tier_raw": {
+      "minLength": 1,
+      "pattern": ".*\\S.*",
+      "title": "Tier Raw",
+      "type": "string"
+    },
+    "tier_rank": {
+      "minimum": 1,
+      "title": "Tier Rank",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "payer_id",
+    "formulary_id",
+    "source",
+    "tier_raw",
+    "tier_rank"
+  ],
+  "title": "TierMap",
+  "type": "object"
+}

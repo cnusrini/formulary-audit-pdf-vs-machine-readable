@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Private inputs, generated audits, and local chat files
+.codex-attachments/
+export/
+exports/
+/results/
+*.duckdb
+*.duckdb.wal
+.DS_Store
+analysis/*_import.json

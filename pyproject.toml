@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "formulary-audit"
+version = "0.3.1"
+description = "Reproducible three-source consistency audits of normalized formulary data"
+authors = [{name = "Srinivas Babu Ratnam", email = "cnu.srini@gmail.com"}]
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSE.txt", "NOTICE"]
+dependencies = ["duckdb>=1.4,<2", "pyarrow>=18,<24", "pydantic>=2.10,<3", "typer>=0.15,<1", "pandas>=2.2,<3", "numpy>=1.26,<2.4"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering", "Operating System :: OS Independent"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "hypothesis>=6,<7", "ruff>=0.11,<1", "mypy>=1.15,<2", "pandas-stubs>=2.2,<3", "build>=1.2,<2", "jsonschema>=4,<5"]
+docs = ["mkdocs>=1.6,<2"]
+
+[project.scripts]
+formulary-audit = "formulary_audit.cli:app"
+
+[project.urls]
+Repository = "https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable"
+Issues = "https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable/issues"
+Documentation = "https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable/tree/main/docs"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/formulary_audit"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/docs", "/examples", "/data", "/analysis", "/benchmarks", "/scripts", "/README.md", "/LICENSE", "/LICENSE.txt", "/NOTICE", "/CITATION.cff", "/CHANGELOG.md", "/CONTRIBUTING.md", "/pyproject.toml", "/mkdocs.yml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["formulary_audit"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90

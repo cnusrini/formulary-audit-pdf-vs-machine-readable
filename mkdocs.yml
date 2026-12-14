@@ -1,0 +1,13 @@
+site_name: Formulary audit
+repo_url: https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable
+nav:
+  - Overview: index.md
+  - Worked example: worked-example.md
+  - Reviewer walkthrough: reviewer-guide.md
+  - Input schema: schema.md
+  - Comparison rules: match-rules.md
+  - CLI and API: cli.md
+  - Fixtures: fixture.md
+  - Producers: producers.md
+  - Reproducibility: reproducibility.md
+  - Publication readiness: publication-readiness.md

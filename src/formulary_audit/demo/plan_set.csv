@@ -1,0 +1,4 @@
+payer_id,formulary_id,plan_id,plan_year
+uhc,uhc-SYNTHETIC,uhc-FAKE-PLAN,2027
+bcbstx,bcbstx-SYNTHETIC,bcbstx-FAKE-PLAN,2027
+cigna,cigna-SYNTHETIC,cigna-FAKE-PLAN,2026

@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "payer_id": {
+      "minLength": 1,
+      "pattern": ".*\\S.*",
+      "title": "Payer Id",
+      "type": "string"
+    },
+    "rxnorm_id": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rxnorm Id"
+    },
+    "source_doc_id": {
+      "minLength": 1,
+      "pattern": ".*\\S.*",
+      "title": "Source Doc Id",
+      "type": "string"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Url"
+    },
+    "source_page": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Page"
+    },
+    "source_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Version"
+    },
+    "source_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Sha256"
+    },
+    "as_of_date": {
+      "format": "date",
+      "title": "As Of Date",
+      "type": "string"
+    },
+    "pa": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pa"
+    },
+    "st": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "St"
+    },
+    "ql": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ql"
+    },
+    "state": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Z]{2}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "State"
+    },
+    "plan_year": {
+      "maximum": 2100,
+      "minimum": 2000,
+      "title": "Plan Year",
+      "type": "integer"
+    },
+    "formulary_id": {
+      "minLength": 1,
+      "pattern": ".*\\S.*",
+      "title": "Formulary Id",
+      "type": "string"
+    },
+    "drug_name": {
+      "minLength": 1,
+      "pattern": ".*\\S.*",
+      "title": "Drug Name",
+      "type": "string"
+    },
+    "covered": {
+      "title": "Covered",
+      "type": "boolean"
+    },
+    "tier_raw": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tier Raw"
+    }
+  },
+  "required": [
+    "payer_id",
+    "source_doc_id",
+    "as_of_date",
+    "plan_year",
+    "formulary_id",
+    "drug_name",
+    "covered"
+  ],
+  "title": "PDF",
+  "type": "object"
+}

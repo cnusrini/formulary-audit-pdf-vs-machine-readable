@@ -1,0 +1,13 @@
+payer_id,formulary_id,source,tier_raw,tier_rank
+uhc,uhc-SYNTHETIC,pdf,1,1
+uhc,uhc-SYNTHETIC,pdf,2,2
+uhc,uhc-SYNTHETIC,json,1,1
+uhc,uhc-SYNTHETIC,json,2,2
+bcbstx,bcbstx-SYNTHETIC,pdf,1,1
+bcbstx,bcbstx-SYNTHETIC,pdf,2,2
+bcbstx,bcbstx-SYNTHETIC,json,1,1
+bcbstx,bcbstx-SYNTHETIC,json,2,2
+cigna,cigna-SYNTHETIC,pdf,1,1
+cigna,cigna-SYNTHETIC,pdf,2,2
+cigna,cigna-SYNTHETIC,json,1,1
+cigna,cigna-SYNTHETIC,json,2,2
