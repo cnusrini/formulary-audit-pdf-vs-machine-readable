@@ -1,4 +1,4 @@
 payer_id,plan_year,formularies,total_units,distinct_rxnorm_ids,matched_n,matched_pct,not_matched_n,not_matched_pct,matched_pct_all_units,both_sources_units,matched_pct_both_sources,match_all3_n,match_policy_na_n,policy_missing_n,not_covered_both_n,units_with_policy_n
-bcbstx,2027,1,11,11,3,27.3,8,72.7,27.3,9,33.3,1,1,1,2,5
-cigna,2026,1,11,11,3,27.3,8,72.7,27.3,9,33.3,1,1,1,2,5
-uhc,2027,1,11,11,3,27.3,8,72.7,27.3,9,33.3,1,1,1,2,5
+avmed_std_fl,2027,1,11,11,3,27.3,8,72.7,27.3,9,33.3,1,1,1,2,5
+bsw_tx,2026,1,11,11,3,27.3,8,72.7,27.3,9,33.3,1,1,1,2,5
+harbor_tx,2027,1,11,11,3,27.3,8,72.7,27.3,9,33.3,1,1,1,2,5

@@ -4,16 +4,16 @@ Compare normalized records from formulary PDFs, CMS `drugs.json`, and
 prior-authorization / step-therapy policy documents. A versioned DuckDB engine
 reports disagreements by **payer, formulary, and RxNorm ID**, with source evidence.
 
-**Status: v0.4.0 development revision; the planned research cohort is UHC,
-BCBS Texas and Cigna, with independent three-source verification still pending.**
-Supplementary BSW, Harbor and AvMed producer exports test the importer only.
+**Status: v0.4.0 development revision; the planned research cohort is BSW TX 2026,
+Harbor TX 2027 and AvMed Standard FL 2027, with independent three-source verification still pending.**
+The supplied exports identify this cohort; their current selected records test the importer only.
 No real payer accuracy result, prevalence estimate, journal submission or DOI is claimed.
 This tool checks
 source consistency; it does not establish clinical correctness or determine coverage.
 
 **Reproduce the manuscript example:** follow [the synthetic walkthrough](docs/worked-example.md).
 
-**Review the supplementary sample import:** follow [the reviewer walkthrough](docs/reviewer-guide.md).
+**Review the supplied sample import:** follow [the reviewer walkthrough](docs/reviewer-guide.md).
 The supplied-data path is one JSON loader, one SQL file, and one read-only report
 writer. No additional service or model is required.
 
@@ -34,7 +34,7 @@ formulary-audit demo --out synthetic-export
 formulary-audit validate synthetic-export
 formulary-audit run synthetic-export --out synthetic-results
 formulary-audit stats synthetic-results --format md,csv,json
-formulary-audit explain synthetic-results --payer cigna --rxnorm 1004
+formulary-audit explain synthetic-results --payer avmed_std_fl --rxnorm 1004
 formulary-audit fixture check synthetic-export
 ```
 
@@ -111,7 +111,7 @@ from formulary_audit import Audit
 with Audit.from_dir("synthetic-export") as audit:
     units = audit.units()  # pandas DataFrame
     stats = audit.payer_stats()  # pandas DataFrame
-    evidence = audit.explain("cigna", "1004")
+    evidence = audit.explain("avmed_std_fl", "1004")
     arrow = audit.con.sql("SELECT * FROM unit_result").to_arrow_table()
 ```
 

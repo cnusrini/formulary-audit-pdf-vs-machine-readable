@@ -5,7 +5,7 @@ from enum import StrEnum
 
 __version__ = "0.4.0"
 SCHEMA_VERSION = "1.0.0"
-RULES_VERSION = "1.1.0"
+RULES_VERSION = "1.1.1"
 FIELDS = ("coverage", "tier", "pa", "st", "ql")
 
 

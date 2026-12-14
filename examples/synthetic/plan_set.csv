@@ -1,4 +1,4 @@
 payer_id,formulary_id,plan_id,plan_year
-uhc,uhc-SYNTHETIC,uhc-FAKE-PLAN,2027
-bcbstx,bcbstx-SYNTHETIC,bcbstx-FAKE-PLAN,2027
-cigna,cigna-SYNTHETIC,cigna-FAKE-PLAN,2026
+bsw_tx,bsw_tx-SYNTHETIC,bsw_tx-FAKE-PLAN,2026
+harbor_tx,harbor_tx-SYNTHETIC,harbor_tx-FAKE-PLAN,2027
+avmed_std_fl,avmed_std_fl-SYNTHETIC,avmed_std_fl-FAKE-PLAN,2027

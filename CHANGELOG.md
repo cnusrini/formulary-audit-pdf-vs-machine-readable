@@ -2,6 +2,10 @@
 
 ## 0.4.0 (development)
 
+- Align the study cohort and invented demo IDs with the supplied BSW TX 2026,
+  Harbor TX 2027 and AvMed Standard FL 2027 datasets (rules 1.1.1).
+  Comparison logic and classifications are unchanged; real verification remains pending.
+
 - Add explicit union/intersection result shares (rules 1.1.0; unit labels unchanged).
 - Mask reconstructed/unverified sample restriction flags as unknown; retain raw
   reported values and separate parsing checks (sample schema 2.0.0).

@@ -1,4 +1,4 @@
-# Comparison rules 1.1.0
+# Comparison rules 1.1.1
 
 Packaged SQL is the executable implementation. Semantic changes require a rule
 version bump, tests, justified label updates, and a changelog entry. Agreement
@@ -85,3 +85,7 @@ Version 1.1.0 adds explicit denominator fields without changing unit labels:
 The legacy `matched_pct` remains a compatibility alias for the union share.
 Producer summary percentages remain unverified intersection claims, not these
 engine-derived measures. The synthetic demo yields 27.3% union and 33.3% intersection.
+
+Version 1.1.1 aligns invented fixture payer IDs and state/year labels with the
+supplied BSW, Harbor and AvMed cohort. Comparison logic and expected classifications
+are unchanged; these invented cases provide no real payer evidence.

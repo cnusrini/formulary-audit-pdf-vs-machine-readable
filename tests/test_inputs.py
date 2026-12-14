@@ -24,7 +24,7 @@ from tests.conftest import ROOT, read_rows, write_rows
         ("src_pdf", "source_page", "0", "row"),
         ("src_pdf", "source_sha256", "abc", "row"),
         ("src_pdf", "state", "az", "row"),
-        ("src_pdf", "plan_year", "2026", "mixed plan years"),
+        ("src_pdf", "plan_year", "2025", "mixed plan years"),
         ("src_pdf", "tier_raw", "unmapped", "unmapped"),
         ("src_pdf", "formulary_id", "unknown", "absent from plan_set"),
         ("src_json", "plan_id", "unknown", "does not cover"),

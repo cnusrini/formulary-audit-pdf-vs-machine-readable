@@ -33,9 +33,9 @@ engine's positive ordinal tier-rank schema. Printed values remain available sepa
 Population percentages in each `summary` use the PDF/JSON intersection, not the
 engine's union denominator. They are supplied aggregate claims and cannot be
 recomputed from these selected 50-row samples. Sample fractions are selection
-artifacts, not prevalence estimates. These payers are supplementary import examples. The planned three-source study
-remains UHC, BCBS Texas and Cigna, using a target of 20 verified matches and 20
-verified mismatches per payer. These 30/20 samples are excluded from that study.
+artifacts, not prevalence estimates. The planned three-source study follows these same payers and years, with a target
+of 20 verified matches and 20 verified mismatches per payer. The current 30/20
+selected rows require independent verification before serving as study evidence.
 
 Load with `formulary-audit import-payer-samples data/payer_samples --db
 analysis/payer_samples.duckdb`. See `analysis/README.md` for queries. SHA-256

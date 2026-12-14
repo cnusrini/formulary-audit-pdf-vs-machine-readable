@@ -86,15 +86,15 @@ def test_demo_and_statistics(export):
             assert row["not_covered_both_n"] == 2
             assert row["policy_missing_n"] == 1
         assert len(audit.records("load_exclusions")) == 3
-        assert len(audit.explain("cigna", "1004")) == 1
-        assert audit.explain("cigna", "9999") == []
+        assert len(audit.explain("avmed_std_fl", "1004")) == 1
+        assert audit.explain("avmed_std_fl", "9999") == []
         assert len(audit.payer_stats()) == 3
         with pytest.raises(ValueError, match="Unknown result"):
             audit.records("src_pdf; drop table src_pdf")
 
 
 def test_strict_policy_and_payer_selection(export):
-    with Audit.from_dir(export, policy_missing_as_mismatch=True, payers=["cigna"]) as audit:
+    with Audit.from_dir(export, policy_missing_as_mismatch=True, payers=["avmed_std_fl"]) as audit:
         assert len(audit.units()) == 13
         assert audit.records("payer_stats")[0]["matched_n"] == 2
         result = compare_fixture(audit, export / "expected_outcomes.csv")
@@ -117,10 +117,10 @@ def test_file_database(export, tmp_path):
 
 def test_json_conflict_unknown_and_plan_absence(export):
     plans = read_rows(export, "plan_set")
-    plans.append({**plans[0], "plan_id": "uhc-SECOND"})
+    plans.append({**plans[0], "plan_id": "bsw_tx-SECOND"})
     write_rows(export, "plan_set", plans)
     rows = read_rows(export, "src_json")
-    second = [{**r, "plan_id": "uhc-SECOND"} for r in rows if r["payer_id"] == "uhc"]
+    second = [{**r, "plan_id": "bsw_tx-SECOND"} for r in rows if r["payer_id"] == "bsw_tx"]
     for r in second:
         if r["rxnorm_id"] == "1001":
             r["covered"] = "false"
@@ -129,7 +129,9 @@ def test_json_conflict_unknown_and_plan_absence(export):
     second = [r for r in second if r["rxnorm_id"] != "1003"]
     write_rows(export, "src_json", rows + second)
     with Audit.from_dir(export) as audit:
-        units = {r["rxnorm_id"]: r for r in audit.records("unit_result") if r["payer_id"] == "uhc"}
+        units = {
+            r["rxnorm_id"]: r for r in audit.records("unit_result") if r["payer_id"] == "bsw_tx"
+        }
         assert units["1001"]["json_internal_conflict"]
         assert units["1001"]["o_coverage"] == "MISSING_VALUE"
         assert units["1002"]["o_st"] == "MISSING_VALUE"
@@ -139,15 +141,15 @@ def test_json_conflict_unknown_and_plan_absence(export):
 
 def test_pdf_duplicates_and_scoped_policy(export):
     rows = read_rows(export, "src_pdf")
-    target = next(r for r in rows if r["payer_id"] == "uhc" and r["rxnorm_id"] == "1002")
+    target = next(r for r in rows if r["payer_id"] == "bsw_tx" and r["rxnorm_id"] == "1002")
     write_rows(export, "src_pdf", rows + [{**target, "pa": "true"}])
     policies = read_rows(export, "src_policy")
     policies.append(
-        {**policies[0], "rxnorm_id": "1002", "pa": "true", "formulary_id": "uhc-SYNTHETIC"}
+        {**policies[0], "rxnorm_id": "1002", "pa": "true", "formulary_id": "bsw_tx-SYNTHETIC"}
     )
     write_rows(export, "src_policy", policies)
     with Audit.from_dir(export) as audit:
-        row = audit.explain("uhc", "1002")[0]
+        row = audit.explain("bsw_tx", "1002")[0]
         assert row["unit"]["pdf_internal_conflict"]
         assert row["unit"]["primary_outcome"] == "MISSING_VALUE"
         assert len(row["evidence"]["src_pdf"]) == 2

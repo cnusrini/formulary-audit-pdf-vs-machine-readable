@@ -62,7 +62,7 @@ jobs:
           "$RUNNER_TEMP/wheel-env/bin/formulary-audit" demo --out wheel-demo
           "$RUNNER_TEMP/wheel-env/bin/formulary-audit" fixture check wheel-demo
           "$RUNNER_TEMP/wheel-env/bin/formulary-audit" run wheel-demo --out wheel-results
-          "$RUNNER_TEMP/wheel-env/bin/formulary-audit" explain wheel-results --payer cigna --rxnorm 1004
+          "$RUNNER_TEMP/wheel-env/bin/formulary-audit" explain wheel-results --payer avmed_std_fl --rxnorm 1004
           "$RUNNER_TEMP/wheel-env/bin/formulary-audit" import-payer-samples "$GITHUB_WORKSPACE/data/payer_samples" --db wheel-payers.duckdb
           "$RUNNER_TEMP/wheel-env/bin/formulary-audit" sample-report wheel-payers.duckdb --out wheel-payer-review
       - uses: actions/upload-artifact@v4
