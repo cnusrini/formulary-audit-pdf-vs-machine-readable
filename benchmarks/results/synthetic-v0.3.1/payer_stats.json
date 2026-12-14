@@ -1,0 +1,73 @@
+{
+  "metadata": {
+    "package_version": "0.3.1",
+    "rules_version": "1.0.0",
+    "schema_version": "1.0.0",
+    "input_sha256": {
+      "src_pdf.csv": "a3a8e50b6387730b84b4834ee1df53358933bae3ebbe86da76f1abeea464ba46",
+      "src_json.csv": "e8175ffe3ac09686c3e31c849d9a9ed0373dc0906682ed7e30963ebd3429fe0b",
+      "src_policy.csv": "1e1bf30bd649cee26f1f102a536aab8402c504722e9cca2c036519ce51e7ed3a",
+      "plan_set.csv": "6f22f34c5f70dbefe9f27785222e622ea6f5076a06a9feea7b01bade0e6a7bea",
+      "tier_map.csv": "884c97b424cc91da413672f425ce637d3b88fec64cf1ed632e55814a69a2ffdb"
+    },
+    "run_time_utc": "2026-12-14T02:42:00.531726+00:00",
+    "python_version": "3.12.14",
+    "duckdb_version": "1.5.6",
+    "policy_missing_as_mismatch": false,
+    "payers": [
+      "bcbstx",
+      "cigna",
+      "uhc"
+    ]
+  },
+  "rows": [
+    {
+      "payer_id": "bcbstx",
+      "plan_year": 2027,
+      "formularies": 1,
+      "total_units": 11,
+      "distinct_rxnorm_ids": 11,
+      "matched_n": 3,
+      "matched_pct": 27.3,
+      "not_matched_n": 8,
+      "not_matched_pct": 72.7,
+      "match_all3_n": 1,
+      "match_policy_na_n": 1,
+      "policy_missing_n": 1,
+      "not_covered_both_n": 2,
+      "units_with_policy_n": 5
+    },
+    {
+      "payer_id": "cigna",
+      "plan_year": 2026,
+      "formularies": 1,
+      "total_units": 11,
+      "distinct_rxnorm_ids": 11,
+      "matched_n": 3,
+      "matched_pct": 27.3,
+      "not_matched_n": 8,
+      "not_matched_pct": 72.7,
+      "match_all3_n": 1,
+      "match_policy_na_n": 1,
+      "policy_missing_n": 1,
+      "not_covered_both_n": 2,
+      "units_with_policy_n": 5
+    },
+    {
+      "payer_id": "uhc",
+      "plan_year": 2027,
+      "formularies": 1,
+      "total_units": 11,
+      "distinct_rxnorm_ids": 11,
+      "matched_n": 3,
+      "matched_pct": 27.3,
+      "not_matched_n": 8,
+      "not_matched_pct": 72.7,
+      "match_all3_n": 1,
+      "match_policy_na_n": 1,
+      "policy_missing_n": 1,
+      "not_covered_both_n": 2,
+      "units_with_policy_n": 5
+    }
+  ]
+}

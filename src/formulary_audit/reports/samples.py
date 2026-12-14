@@ -85,6 +85,10 @@ def report_samples(db: Path, out: Path) -> dict[str, Any]:
         "This report compares the supplied PDF and JSON values for selected records.",
         "It does not establish independent accuracy, policy agreement, or population prevalence.",
         "The preselected 30/20 groups must not be interpreted as observed prevalence.",
+        "PDF restriction flags were copied from JSON unless producer differences were recorded.",
+        "This dependence can inflate agreement; independent verification is required.",
+        "Population claims use the PDF/JSON intersection; the engine uses the eligible union.",
+        "Selected-record counts below describe only the 50 supplied records per payer.",
         "",
         "| Payer | Year | Samples | Equal | Different | Tier | PA | ST | QL |"
         " Group label errors | Field label errors |",

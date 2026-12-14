@@ -1,6 +1,10 @@
 # Reviewer walkthrough
 
-Start with the supplied payer data. The complete path is a local JSON import,
+For the manuscript example, start with [the synthetic walkthrough](worked-example.md).
+The supplied payer files below are supplementary import examples, excluded from
+the planned UHC/BCBS Texas/Cigna study.
+
+To inspect those supplied files, start with the supplied payer data. The complete path is a local JSON import,
 SQL comparison, and a read-only report. No cloud account, download pipeline,
 model, or web application is required.
 

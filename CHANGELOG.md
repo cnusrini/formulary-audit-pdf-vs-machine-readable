@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1
+
+- Restore UHC, BCBS Texas and Cigna as the planned research cohort; keep the
+  BSW, Harbor and AvMed producer files as supplementary import examples.
+- Add a reproducible synthetic worked example with committed output evidence.
+- State sample reconstruction bias and distinguish intersection claims from
+  the engine denominator; clarify source tier labels versus positive ranks.
+- Keep research verification, publication rights, affiliation confirmation and
+  issued DOIs open; preserve the v0.3.0 archive unchanged.
+
 ## 0.3.0
 
 - Add a read-only `sample-report` command for the loaded payer database, producing

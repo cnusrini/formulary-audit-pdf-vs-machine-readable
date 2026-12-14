@@ -51,3 +51,11 @@ automatic newest-document selection or specific-policy override: producers
 must select applicable snapshots first. Evidence fields are permissive for generic
 inputs; publication datasets should require sufficient source evidence through
 their human verification protocol.
+
+Source tier labels and ordinal ranks are different fields. A zero-cost source
+label such as `"0"` is valid in `tier_raw`; `tier_rank` must be at least 1.
+For a source ordered 0, 1, 2, 3, 4, an evidence-backed tier map may assign ranks
+1, 2, 3, 4, 5 respectively. Map equivalent PDF and JSON labels to the same rank
+only after checking their definitions. Do not silently replace source tier 0
+with rank 0. The AvMed producer samples retain 0 and printed 9 in separate
+sample tables; they are not a normalized engine export or an approved tier map.

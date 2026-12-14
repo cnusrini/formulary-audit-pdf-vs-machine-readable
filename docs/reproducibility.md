@@ -1,6 +1,6 @@
 # Reproducibility
 
-Version 0.3.0 has no independently verified payer results. These commands reproduce software checks
+Version 0.3.1 has no independently verified payer results. These commands reproduce software checks
 and the entirely invented demonstration:
 
 The supplied BSW, Harbor, and AvMed samples can separately be loaded with
