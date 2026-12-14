@@ -11,7 +11,9 @@ Existing database paths are rejected to prevent accidental replacement. Choose a
 different path for another snapshot. The generated DB is ignored by Git; source
 files, checksums, loader, and queries are committed so it can be recreated.
 
-For the already loaded database, run only `sample-report`. Start with
+For a database already loaded with sample schema 2.0.0, run only `sample-report`.
+Older sample databases must be re-imported from the public annotated JSON into
+a new destination; they are not migrated or silently reused. Start with
 `results/payer-review/report.md`; the companion drug-level CSV contains source
 URLs, PDF pages, and the compared values. The report opens the DB read-only.
 See `docs/reviewer-guide.md` for the short source-code reading order.
@@ -32,7 +34,7 @@ with duckdb.connect("analysis/payer_samples.duckdb", read_only=True) as con:
 | producer_notes | Ordered extraction and selection notes |
 | producer_summaries | Complete supplied aggregate objects |
 | import_metadata | Import time, package/sample-schema versions, file inventory |
-| sample_comparisons | Calculated two-source field/group label checks for selected records |
+| sample_comparisons | Origin-aware nullable comparisons plus separate stored-value parsing checks |
 | sample_payer_stats | Selected-record counts and label disagreement counts |
 | supplied_population_stats | Supplied overlap-population counts and percentages, not recomputed |
 

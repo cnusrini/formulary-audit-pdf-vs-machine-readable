@@ -1,6 +1,6 @@
 # Publication readiness
 
-Version 0.3.1 is an initial implementation, not a submission-ready research
+Version 0.4.0 (development) is an initial implementation, not a submission-ready research
 release. A directory layout alone does not establish SoftwareX acceptance.
 
 The repository now includes 150 selected producer-supplied PDF/JSON records from

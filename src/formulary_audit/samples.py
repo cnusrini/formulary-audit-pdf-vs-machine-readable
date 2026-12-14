@@ -10,7 +10,7 @@ import json
 from datetime import UTC, datetime
 from importlib.resources import files
 from pathlib import Path
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 import duckdb
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError
@@ -18,7 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, ValidationError
 from formulary_audit.engine.outcomes import __version__
 from formulary_audit.io.loaders import InputError
 
-SAMPLE_SCHEMA_VERSION = "1.0.0"
+SAMPLE_SCHEMA_VERSION = "2.0.0"
 
 
 class Values(BaseModel):
@@ -39,6 +39,9 @@ class Drug(BaseModel):
     pdf: Values
     stored: Values
     mismatched_fields: list[str]
+    pdf_flags_origin: Literal[
+        "extracted", "copied_from_json", "producer_reconstructed", "unverified"
+    ] = "unverified"
     pdf_page: Annotated[int, Field(ge=1)]
 
 
@@ -138,8 +141,20 @@ def import_samples(folder: Path, db: Path) -> dict[str, Any]:
                         stored["tier"],
                     ]
                     for field in ("pa", "st", "ql"):
-                        values.extend([js[field], pdf[field], stored[field]])
-                    values.extend([json.dumps(row["mismatched_fields"]), json.dumps(row)])
+                        values.extend(
+                            [
+                                js[field],
+                                pdf[field] if row.get("pdf_flags_origin") == "extracted" else None,
+                                stored[field],
+                            ]
+                        )
+                    values.extend(
+                        [
+                            row.get("pdf_flags_origin", "unverified"),
+                            json.dumps(row["mismatched_fields"]),
+                            json.dumps(row),
+                        ]
+                    )
                     con.execute(
                         "INSERT INTO sample_drugs VALUES (" + ",".join("?" for _ in values) + ")",
                         values,

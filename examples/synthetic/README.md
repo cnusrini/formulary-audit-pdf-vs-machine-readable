@@ -14,3 +14,6 @@ formulary-audit fixture check examples/synthetic
 Data: CC BY 4.0. Attribution: formulary-audit contributors, version 0.1.0,
 https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable.
 Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The constructed default match rate (27.3%) is not a payer prevalence estimate.
+Cases were deliberately selected to exercise all outcomes, including errors.

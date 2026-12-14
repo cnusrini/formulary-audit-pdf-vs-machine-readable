@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 (development)
+
+- Add explicit union/intersection result shares (rules 1.1.0; unit labels unchanged).
+- Mask reconstructed/unverified sample restriction flags as unknown; retain raw
+  reported values and separate parsing checks (sample schema 2.0.0).
+- Add optional strict provenance validation, data-only stable CSVs, module CLI,
+  tested dependency constraints, and actionable failed-database diagnostics.
+- Remove local workflow notes from the public tree and neutralize internal
+  producer annotations; preserve source numbers and regenerate public checksums.
+- Historical tags and archives are unchanged; any history rewrite remains a
+  separate maintainer decision. Real research evidence and DOI remain pending.
+
 ## 0.3.1
 
 - Restore UHC, BCBS Texas and Cigna as the planned research cohort; keep the

@@ -24,16 +24,18 @@ inspect any row in `drug_comparisons.csv` against the corresponding original
 JSON record, using payer, filename, and RxNorm ID. Source URLs and PDF pages
 are included as evidence pointers; the software does not fetch or verify them.
 
-The 150 selected records have 30 equal and 20 differing PDF/JSON comparisons
-per payer. Their supplied group and field labels agree with the supplied values.
-This demonstrates internal consistency of the exports, not independent source
-accuracy. The sample was selected to contain those groups; its fractions are
-not prevalence estimates.
+The stored labels are consistent with the stored values: this is a parsing
+check, not a correctness check. The producer selected 30 labeled matching and
+20 labeled nonmatching records per payer. PDF restriction flags are reconstructed,
+so sample schema 2.0.0 excludes them from comparison unless explicitly marked
+as extracted. Reports retain the raw flags, origin, known mismatches and unknown
+comparison counts. Zero fully known matches does not mean zero real agreement;
+it means independent PDF restriction evidence is unavailable.
 
 ## Read the implementation in this order
 
 1. `src/formulary_audit/engine/sql/samples.sql`: tables, four field comparisons,
-   exact equality, and payer aggregation. No weighting, fuzzy matching, or
+   origin-aware nullable equality, separate stored-label parsing checks, and payer aggregation. No weighting, fuzzy matching, or
    model decisions are hidden in the Python layer.
 2. `src/formulary_audit/samples.py`: validates the JSON, preserves original
    records and hashes, loads parameters into DuckDB, and runs that SQL file.

@@ -59,3 +59,7 @@ For a source ordered 0, 1, 2, 3, 4, an evidence-backed tier map may assign ranks
 only after checking their definitions. Do not silently replace source tier 0
 with rank 0. The AvMed producer samples retain 0 and printed 9 in separate
 sample tables; they are not a normalized engine export or an approved tier map.
+
+Research exports should use `--require-provenance` as described in the CLI guide.
+Generic inputs retain optional evidence fields for software testing and reuse.
+The strict gate does not make reconstructed or unverified values independent.

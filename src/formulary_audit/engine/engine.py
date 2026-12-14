@@ -33,10 +33,11 @@ class Audit:
         db: str | Path | None = None,
         policy_missing_as_mismatch: bool = False,
         payers: list[str] | None = None,
+        require_provenance: bool = False,
     ) -> "Audit":
         """Validate all inputs, then optionally select payers and run the versioned SQL."""
         tables, hashes = load_tables(Path(folder))
-        validate_tables(tables)
+        validate_tables(tables, require_provenance=require_provenance)
         known = {r["payer_id"] for r in tables["plan_set"]}
         if payers is not None:
             if not payers or set(payers) - known:
@@ -75,6 +76,7 @@ class Audit:
                 "python_version": platform.python_version(),
                 "duckdb_version": duckdb.__version__,
                 "policy_missing_as_mismatch": policy_missing_as_mismatch,
+                "require_provenance": require_provenance,
                 "payers": sorted(payers if payers is not None else known),
             }
             import json
@@ -83,9 +85,13 @@ class Audit:
             con.execute("INSERT INTO run_metadata VALUES (?)", [json.dumps(metadata)])
             con.execute("COMMIT")
             return cls(con, metadata, tables)
-        except Exception:
+        except Exception as exc:
             con.close()
-            # Leave failed databases for diagnosis; never overwrite an existing database.
+            if db is not None:
+                raise InputError(
+                    f"Audit failed; diagnostic database retained at {db}. "
+                    f"Rename or remove it before retrying: {exc}"
+                ) from exc
             raise
 
     def units(self) -> pd.DataFrame:

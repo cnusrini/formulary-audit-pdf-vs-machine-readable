@@ -3,11 +3,26 @@
 
 from collections import defaultdict
 from typing import Any
+from urllib.parse import urlsplit
 
 from formulary_audit.io.loaders import InputError, Tables
 
 
-def validate_tables(tables: Tables) -> None:
+def validate_tables(tables: Tables, *, require_provenance: bool = False) -> None:
+    if require_provenance:
+        for table in ("src_pdf", "src_json", "src_policy"):
+            for index, row in enumerate(tables[table], 1):
+                required = ["source_url", "source_sha256", "source_version"]
+                if table != "src_json":
+                    required.append("source_page")
+                missing = [key for key in required if not row.get(key)]
+                url = urlsplit(row.get("source_url") or "")
+                if missing or url.scheme not in {"http", "https"} or not url.netloc:
+                    raise InputError(
+                        f"{table}: row {index}: required provenance missing/invalid: "
+                        f"{missing or ['source_url']}"
+                    )
+
     years: dict[str, set[int]] = defaultdict(set)
     for table in ("src_pdf", "src_json", "src_policy", "plan_set"):
         for row in tables[table]:

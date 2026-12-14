@@ -26,17 +26,13 @@ def write_json(path: Path, data: Any) -> None:
     )
 
 
-def write_csv(path: Path, rows: list[dict[str, Any]], metadata: dict[str, Any]) -> None:
-    # Repeat provenance in every data row; empty reports still have a companion JSON envelope.
-    meta = {
-        key: json.dumps(value, sort_keys=True) if isinstance(value, (dict, list)) else value
-        for key, value in metadata.items()
-    }
+def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
+    # Data-only CSVs are byte-stable across runs; JSON snapshots retain run metadata.
     fields = list(rows[0]) if rows else []
     with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields + list(meta))
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
-        writer.writerows({**row, **meta} for row in rows)
+        writer.writerows(rows)
 
 
 def markdown(snapshot: dict[str, Any]) -> str:
@@ -80,7 +76,7 @@ def write_stats(snapshot: dict[str, Any], folder: Path, formats: list[str]) -> N
                 folder / f"{name}.json", {"metadata": snapshot["metadata"], "rows": snapshot[name]}
             )
         if "csv" in formats:
-            write_csv(folder / f"{name}.csv", snapshot[name], snapshot["metadata"])
+            write_csv(folder / f"{name}.csv", snapshot[name])
 
 
 def write_audit(audit: "Audit", folder: Path) -> None:
@@ -92,7 +88,7 @@ def write_audit(audit: "Audit", folder: Path) -> None:
         **{key: audit.records(view) for key, view in REPORTS.items()},
     }
     write_stats(snapshot, folder, ["md", "csv", "json"])
-    write_csv(folder / "units.csv", snapshot["units"], audit.metadata)
+    write_csv(folder / "units.csv", snapshot["units"])
     # Written last, this is the portable snapshot consumed by stats and explain.
     write_json(folder / "audit.json", snapshot)
 

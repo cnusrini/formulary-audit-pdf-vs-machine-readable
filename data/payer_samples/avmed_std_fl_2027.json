@@ -36,12 +36,12 @@
     }
   },
   "notes": [
-    "Source: formulary.silver.drug_coverage (live, read-only). A drug present in both sources is one row with candidate_id MRJSON-* whose source_text contains \"|| PDL p.\".",
-    "json values are read from the drugs.json text stored in source_text; JSON tier labels are mapped to tier numbers (GENERIC=1, PREFERRED-BRAND=2, NON-PREFERRED-BRAND=3, SPECIALTY/SPECIALTY-DRUGS=4, ZERO-COST-SHARE-PREVENTIVE-DRUGS=0).",
-    "pdf values: silver stores no separate PDF columns. The PDF tier is read from the PDL text in source_text; where the loader recorded a difference it is taken from the \"checks:\" text. PDF PA/ST/QL equal the JSON value unless the \"checks:\" text records \"JSON x vs PDF y\". This reproduces the loader's parsed PDF flags.",
-    "stored values are the tier/PA/ST/QL currently in silver after the load rules were applied.",
-    "Drugs are picked deterministically: ordered by drug_name and spread round-robin across JSON tiers (matching) or across mismatch type tier, PA, ST, QL (not matching).",
-    "AvMed PDF prints \"9\" for Zero Cost Share Preventive Drugs; the loader stores these as tier 0. pdf.tier uses 0 and pdf.tier_as_printed_in_pdf shows 9."
+    "Values derive from a producer-normalized formulary export; they are not independently verified source transcriptions.",
+    "JSON tier labels were mapped by the producer to numeric labels; these are not engine ordinal ranks.",
+    "The producer reported PDF tiers from formulary text. PDF PA/ST/QL were copied from JSON unless a recorded producer difference was available. These flags are reconstructed and must not be treated as independently extracted PDF values.",
+    "Stored values are producer outputs after processing, not a policy source.",
+    "Selection was deterministic by drug name, spread across tiers for matching examples and disagreement types for nonmatching examples; this is not a random sample.",
+    "AvMed printed tier 9 and producer-normalized label 0 are both retained. No verified engine tier mapping is implied."
   ],
   "matching_drugs": [
     {
@@ -68,7 +68,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 70
+      "pdf_page": 70,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml heparin sodium, porcine 10000 unt/ml injection",
@@ -93,7 +94,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 45
+      "pdf_page": 45,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.1 ml glucagon 5 mg/ml auto-injector [gvoke]",
@@ -118,7 +120,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 57
+      "pdf_page": 57,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.15 ml methotrexate 50 mg/ml auto-injector [rasuvo]",
@@ -143,7 +146,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 71
+      "pdf_page": 71,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.2 ml adalimumab-ryvk 100 mg/ml prefilled syringe [simlandi]",
@@ -168,7 +172,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 72
+      "pdf_page": 72,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml diphtheria toxoid vaccine, inactivated 4 unt/ml / tetanus toxoid vaccine, inactivated 10 unt/ml prefilled syringe [tenivac]",
@@ -194,7 +199,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 70
+      "pdf_page": 70,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml sumatriptan 12 mg/ml auto-injector",
@@ -219,7 +225,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 27
+      "pdf_page": 27,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.2 ml glucagon 5 mg/ml auto-injector [gvoke]",
@@ -244,7 +251,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 57
+      "pdf_page": 57,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.2 ml methotrexate 50 mg/ml auto-injector [rasuvo]",
@@ -269,7 +277,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 71
+      "pdf_page": 71,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.2 ml dalteparin sodium 12500 unt/ml prefilled syringe [fragmin]",
@@ -294,7 +303,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 45
+      "pdf_page": 45,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml haemophilus influenzae type b strain 1482, capsular polysaccharide inactivated tetanus toxoid conjugate vaccine 0.068 mg/ml injection [acthib]",
@@ -320,7 +330,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 68
+      "pdf_page": 68,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml sumatriptan 12 mg/ml injection",
@@ -345,7 +356,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 27
+      "pdf_page": 27,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.2 ml glucagon 5 mg/ml injection [gvoke]",
@@ -370,7 +382,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 57
+      "pdf_page": 57,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.25 ml methotrexate 50 mg/ml auto-injector [rasuvo]",
@@ -395,7 +408,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 71
+      "pdf_page": 71,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.2 ml dalteparin sodium 25000 unt/ml prefilled syringe [fragmin]",
@@ -420,7 +434,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 45
+      "pdf_page": 45,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml haemophilus influenzae type b strain 20752, capsular polysaccharide inactivated tetanus toxoid conjugate vaccine 0.07 mg/ml injection [hiberix]",
@@ -446,7 +461,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 69
+      "pdf_page": 69,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "1 ml medroxyprogesterone acetate 150 mg/ml injection",
@@ -471,7 +487,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 73
+      "pdf_page": 73,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.2 ml glucagon 5 mg/ml prefilled syringe [gvoke]",
@@ -496,7 +513,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 57
+      "pdf_page": 57,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.3 ml methotrexate 50 mg/ml auto-injector [rasuvo]",
@@ -521,7 +539,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 71
+      "pdf_page": 71,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.2 ml fitusiran 100 mg/ml injection [qfitlia]",
@@ -546,7 +565,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 46
+      "pdf_page": 46,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml hepatitis a vaccine (inactivated) strain hm175 1440 unt/ml prefilled syringe [havrix]",
@@ -572,7 +592,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 69
+      "pdf_page": 69,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "1 ml medroxyprogesterone acetate 150 mg/ml prefilled syringe",
@@ -597,7 +618,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 73
+      "pdf_page": 73,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.25 mg, 0.5 mg dose 3 ml semaglutide 0.68 mg/ml pen injector [ozempic]",
@@ -622,7 +644,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 61
+      "pdf_page": 61,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.35 ml methotrexate 50 mg/ml auto-injector [rasuvo]",
@@ -647,7 +670,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 71
+      "pdf_page": 71,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.2 ml lanreotide 300 mg/ml prefilled syringe [somatuline]",
@@ -672,7 +696,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 23
+      "pdf_page": 23,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml hepatitis b surface antigen vaccine 0.01 mg/ml injection [recombivax]",
@@ -698,7 +723,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 70
+      "pdf_page": 70,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "1 ml naloxone hydrochloride 0.4 mg/ml cartridge",
@@ -723,7 +749,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 32
+      "pdf_page": 32,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.4 ml cyclosporine 0.5 mg/ml ophthalmic suspension",
@@ -748,7 +775,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 80
+      "pdf_page": 80,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.4 ml methotrexate 50 mg/ml auto-injector [rasuvo]",
@@ -773,7 +801,8 @@
         "ql": false
       },
       "mismatched_fields": [],
-      "pdf_page": 71
+      "pdf_page": 71,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.25 ml leuprolide acetate 30 mg/ml prefilled syringe [eligard]",
@@ -798,7 +827,8 @@
         "ql": true
       },
       "mismatched_fields": [],
-      "pdf_page": 20
+      "pdf_page": 20,
+      "pdf_flags_origin": "producer_reconstructed"
     }
   ],
   "not_matching_drugs": [
@@ -828,7 +858,8 @@
         "tier",
         "ql"
       ],
-      "pdf_page": 84
+      "pdf_page": 84,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.25 ml paliperidone palmitate 156 mg/ml prefilled syringe [erzofri]",
@@ -855,7 +886,8 @@
       "mismatched_fields": [
         "pa"
       ],
-      "pdf_page": 35
+      "pdf_page": 35,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "dapsone 0.05 mg/mg topical gel",
@@ -883,7 +915,8 @@
         "tier",
         "st"
       ],
-      "pdf_page": 17
+      "pdf_page": 17,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml nalmefene 3 mg/ml auto-injector [zurnai]",
@@ -910,7 +943,8 @@
       "mismatched_fields": [
         "ql"
       ],
-      "pdf_page": 33
+      "pdf_page": 33,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "30/70 release 24 hr methylphenidate hydrochloride 10 mg extended release oral capsule",
@@ -938,7 +972,8 @@
         "tier",
         "ql"
       ],
-      "pdf_page": 83
+      "pdf_page": 83,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.25 ml paliperidone palmitate 156 mg/ml prefilled syringe [invega]",
@@ -965,7 +1000,8 @@
       "mismatched_fields": [
         "pa"
       ],
-      "pdf_page": 37
+      "pdf_page": 37,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml naloxone hydrochloride 10 mg/ml prefilled syringe [zimhi]",
@@ -992,7 +1028,8 @@
       "mismatched_fields": [
         "ql"
       ],
-      "pdf_page": 33
+      "pdf_page": 33,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "30/70 release 24 hr methylphenidate hydrochloride 20 mg extended release oral capsule",
@@ -1020,7 +1057,8 @@
         "tier",
         "ql"
       ],
-      "pdf_page": 83
+      "pdf_page": 83,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml paliperidone palmitate 156 mg/ml prefilled syringe [erzofri]",
@@ -1047,7 +1085,8 @@
       "mismatched_fields": [
         "pa"
       ],
-      "pdf_page": 35
+      "pdf_page": 35,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 unt doses 3 ml insulin lispro 100 unt/ml pen injector [humalog]",
@@ -1074,7 +1113,8 @@
       "mismatched_fields": [
         "ql"
       ],
-      "pdf_page": 58
+      "pdf_page": 58,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "30/70 release 24 hr methylphenidate hydrochloride 30 mg extended release oral capsule",
@@ -1102,7 +1142,8 @@
         "tier",
         "ql"
       ],
-      "pdf_page": 83
+      "pdf_page": 83,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml paliperidone palmitate 156 mg/ml prefilled syringe [invega]",
@@ -1129,7 +1170,8 @@
       "mismatched_fields": [
         "pa"
       ],
-      "pdf_page": 37
+      "pdf_page": 37,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "1.5 ml insulin glargine 300 unt/ml pen injector [toujeo]",
@@ -1156,7 +1198,8 @@
       "mismatched_fields": [
         "ql"
       ],
-      "pdf_page": 59
+      "pdf_page": 59,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "30/70 release 24 hr methylphenidate hydrochloride 40 mg extended release oral capsule",
@@ -1184,7 +1227,8 @@
         "tier",
         "ql"
       ],
-      "pdf_page": 83
+      "pdf_page": 83,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml respiratory syncytial virus pre-fusion f glycoprotein mrna 0.1 mg/ml prefilled syringe [mresvia]",
@@ -1212,7 +1256,8 @@
       "mismatched_fields": [
         "pa"
       ],
-      "pdf_page": 69
+      "pdf_page": 69,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "24 hr nicotine 0.292 mg/hr transdermal system",
@@ -1240,7 +1285,8 @@
       "mismatched_fields": [
         "ql"
       ],
-      "pdf_page": 54
+      "pdf_page": 54,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "30/70 release 24 hr methylphenidate hydrochloride 50 mg extended release oral capsule",
@@ -1268,7 +1314,8 @@
         "tier",
         "ql"
       ],
-      "pdf_page": 83
+      "pdf_page": 83,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "0.5 ml respiratory syncytial virus pre-fusion f protein, a, recombinant, stabilized 0.12 mg/ml / respiratory syncytial virus pre-fusion f protein, b, recombinant, stabilized 0.12 mg/ml injection [abrysvo]",
@@ -1296,7 +1343,8 @@
       "mismatched_fields": [
         "pa"
       ],
-      "pdf_page": 68
+      "pdf_page": 68,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "24 hr nicotine 0.583 mg/hr transdermal system",
@@ -1324,7 +1372,8 @@
       "mismatched_fields": [
         "ql"
       ],
-      "pdf_page": 54
+      "pdf_page": 54,
+      "pdf_flags_origin": "producer_reconstructed"
     },
     {
       "drug_name": "30/70 release 24 hr methylphenidate hydrochloride 60 mg extended release oral capsule",
@@ -1352,7 +1401,8 @@
         "tier",
         "ql"
       ],
-      "pdf_page": 83
+      "pdf_page": 83,
+      "pdf_flags_origin": "producer_reconstructed"
     }
   ]
 }

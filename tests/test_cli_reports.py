@@ -33,7 +33,8 @@ def test_complete_cli(export, tmp_path):
     assert "Cigna" not in (output / "stats.md").read_text()  # stable payer IDs, no name guesses
     snapshot = read_snapshot(output)
     assert len(snapshot["units"]) == 39
-    assert "input_sha256" in (output / "units.csv").read_text()
+    assert "input_sha256" not in (output / "units.csv").read_text()
+    assert snapshot["metadata"]["input_sha256"]
     result = invoke(["explain", output, "--payer", "cigna", "--rxnorm", "1004"])
     assert json.loads(result.output)["explanations"][0]["evidence"]["src_policy"]
     invoke(

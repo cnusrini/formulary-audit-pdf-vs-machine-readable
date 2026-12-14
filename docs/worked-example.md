@@ -28,6 +28,10 @@ The fixture command agrees with all 39 independently specified invented labels.
 | cigna | 13 | 11 | 3 | 8 | 2 | 27.3% |
 | uhc | 13 | 11 | 3 | 8 | 2 | 27.3% |
 
+The manuscript headline uses `matched_pct_all_units`; the additional
+`matched_pct_both_sources` is 33.3% on 9 eligible shared keys for each label.
+Neither percentage is a real payer result.
+
 The denominator is the **PDF/JSON union of payer/formulary/RxNorm keys after
 excluding confirmed noncoverage units**. Policy-only rows do not add units;
 missing-RxNorm rows are excluded before forming keys. Each synthetic payer has

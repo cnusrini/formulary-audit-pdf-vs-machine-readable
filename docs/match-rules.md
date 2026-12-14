@@ -1,4 +1,4 @@
-# Comparison rules 1.0.0
+# Comparison rules 1.1.0
 
 Packaged SQL is the executable implementation. Semantic changes require a rule
 version bump, tests, justified label updates, and a changelog entry. Agreement
@@ -78,3 +78,10 @@ Initial rules explicitly exclude both-false units, preserve coverage/policy
 conflicts and mixed null values, expose incomplete JSON plans, give policy-missing
 precedence over `MATCH_ALL3`, and implement strict mode. These resolve draft SQL
 gaps and are documented decisions, not claims of existing payer verification.
+
+Version 1.1.0 adds explicit denominator fields without changing unit labels:
+`matched_pct_all_units` uses `total_units` (the eligible PDF/JSON union);
+`matched_pct_both_sources` uses `both_sources_units` (eligible keys in both).
+The legacy `matched_pct` remains a compatibility alias for the union share.
+Producer summary percentages remain unverified intersection claims, not these
+engine-derived measures. The synthetic demo yields 27.3% union and 33.3% intersection.

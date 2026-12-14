@@ -8,7 +8,7 @@ or policy-backed and do not replace the planned research fixture. Their supplied
 aggregate percentages use the PDF/JSON intersection and are not engine results.
 See that directory's README for source reconstruction and licensing limitations.
 
-No real, hand-verified research dataset ships in version 0.1.0.
+No real, hand-verified research dataset ships in this version.
 
 The 39 example units (13 per payer label), additional unmapped rows, and
 policy-only records in `examples/synthetic/` are invented. Numeric RxNorm-like
