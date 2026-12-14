@@ -4,17 +4,19 @@ Compare normalized records from formulary PDFs, CMS `drugs.json`, and
 prior-authorization / step-therapy policy documents. A versioned DuckDB engine
 reports disagreements by **payer, formulary, and RxNorm ID**, with source evidence.
 
-**Status: v0.3.0, initial implementation with invented demonstrations and
+**Status: v0.3.1, initial implementation with invented demonstrations and
 150 producer-supplied payer sample records.** No independently verified payer fixture,
 producer validation, engine-derived prevalence results, journal
 submission, or DOI is claimed. Intended research payers are UnitedHealthcare,
 BCBS of Texas, and Cigna. Newly supplied two-source samples cover Baylor Scott &
-White (TX 2026), Harbor Health (TX 2027), and AvMed standard (FL 2027); the final
-three-source study cohort remains to be confirmed. The engine accepts other payer IDs.
+White (TX 2026), Harbor Health (TX 2027), and AvMed standard (FL 2027); these are supplementary import examples and are excluded from the planned
+UHC/BCBS Texas/Cigna three-source study. The engine accepts other payer IDs.
 This tool checks
 source consistency; it does not establish clinical correctness or determine coverage.
 
-**Review the working analysis:** follow [the reviewer walkthrough](docs/reviewer-guide.md).
+**Reproduce the manuscript example:** follow [the synthetic walkthrough](docs/worked-example.md).
+
+**Review the supplementary sample import:** follow [the reviewer walkthrough](docs/reviewer-guide.md).
 The supplied-data path is one JSON loader, one SQL file, and one read-only report
 writer. No additional service or model is required.
 

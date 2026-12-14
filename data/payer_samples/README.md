@@ -17,8 +17,10 @@ Do not fill those values by assumption to pass the normalized engine schema.
 The database import timestamp is not a source capture date.
 
 The notes say PDF flags were reconstructed from producer checks: PDF values
-equal JSON unless a stored difference is present. These are producer-derived
-comparisons, not independent re-extraction or hand verification. `stored` is a
+equal JSON unless a stored difference is present. This reconstruction makes the PDF and JSON flags dependent and can inflate
+apparent agreement. They cannot support source accuracy or agreement estimates
+until independently verified. These are producer-derived comparisons, not
+independent re-extraction or hand verification. `stored` is a
 producer output, not a third source or policy document.
 
 AvMed retains both normalized tier 0 and printed PDF tier 9 where supplied.
@@ -28,9 +30,9 @@ engine's positive tier-rank schema. Printed values remain available separately.
 Population percentages in each `summary` use the PDF/JSON intersection, not the
 engine's union denominator. They are supplied aggregate claims and cannot be
 recomputed from these selected 50-row samples. Sample fractions are selection
-artifacts, not prevalence estimates. These payers differ from the original
-UHC/BCBS TX/Cigna proposal; the final three-source study cohort remains to be
-confirmed after obtaining complete, applicable inputs and policy evidence.
+artifacts, not prevalence estimates. These payers are supplementary import examples. The planned three-source study
+remains UHC, BCBS Texas and Cigna, using a target of 20 verified matches and 20
+verified mismatches per payer. These 30/20 samples are excluded from that study.
 
 Load with `formulary-audit import-payer-samples data/payer_samples --db
 analysis/payer_samples.duckdb`. See `analysis/README.md` for queries. SHA-256
