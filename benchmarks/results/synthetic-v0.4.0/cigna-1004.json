@@ -1,0 +1,126 @@
+{
+  "metadata": {
+    "package_version": "0.4.0",
+    "rules_version": "1.1.0",
+    "schema_version": "1.0.0",
+    "input_sha256": {
+      "src_pdf.csv": "a3a8e50b6387730b84b4834ee1df53358933bae3ebbe86da76f1abeea464ba46",
+      "src_json.csv": "e8175ffe3ac09686c3e31c849d9a9ed0373dc0906682ed7e30963ebd3429fe0b",
+      "src_policy.csv": "1e1bf30bd649cee26f1f102a536aab8402c504722e9cca2c036519ce51e7ed3a",
+      "plan_set.csv": "6f22f34c5f70dbefe9f27785222e622ea6f5076a06a9feea7b01bade0e6a7bea",
+      "tier_map.csv": "884c97b424cc91da413672f425ce637d3b88fec64cf1ed632e55814a69a2ffdb"
+    },
+    "run_time_utc": "2026-12-14T03:03:22.262499+00:00",
+    "python_version": "3.12.14",
+    "duckdb_version": "1.5.6",
+    "policy_missing_as_mismatch": false,
+    "require_provenance": false,
+    "payers": [
+      "bcbstx",
+      "cigna",
+      "uhc"
+    ]
+  },
+  "explanations": [
+    {
+      "unit": {
+        "payer_id": "cigna",
+        "formulary_id": "cigna-SYNTHETIC",
+        "rxnorm_id": "1004",
+        "drug_name": "INVENTED DRUG 4",
+        "in_pdf": true,
+        "in_json": true,
+        "pdf_covered": true,
+        "json_covered": true,
+        "pdf_tier_rank": 1,
+        "json_tier_rank": 1,
+        "pdf_pa": true,
+        "json_pa": false,
+        "policy_pa": true,
+        "pdf_st": false,
+        "json_st": false,
+        "policy_st": null,
+        "pdf_ql": false,
+        "json_ql": false,
+        "has_policy": true,
+        "pdf_internal_conflict": false,
+        "json_internal_conflict": false,
+        "json_incomplete_plans": false,
+        "policy_internal_conflict": false,
+        "o_coverage": "AGREE",
+        "o_tier": "AGREE",
+        "o_pa": "JSON_NE_POLICY",
+        "o_st": "AGREE_POLICY_NA",
+        "o_ql": "AGREE",
+        "policy_missing": false,
+        "primary_outcome": "JSON_NE_POLICY",
+        "plan_year": 2026,
+        "matched": false
+      },
+      "evidence": {
+        "src_pdf": [
+          {
+            "payer_id": "cigna",
+            "rxnorm_id": "1004",
+            "source_doc_id": "SYNTHETIC-ONLY",
+            "source_url": "https://example.invalid/synthetic",
+            "source_page": 1,
+            "source_version": "invented-v1",
+            "source_sha256": null,
+            "as_of_date": "2026-12-13",
+            "pa": true,
+            "st": false,
+            "ql": false,
+            "state": "AZ",
+            "plan_year": 2026,
+            "formulary_id": "cigna-SYNTHETIC",
+            "drug_name": "INVENTED DRUG 4",
+            "covered": true,
+            "tier_raw": "1"
+          }
+        ],
+        "src_json": [
+          {
+            "payer_id": "cigna",
+            "rxnorm_id": "1004",
+            "source_doc_id": "SYNTHETIC-ONLY",
+            "source_url": "https://example.invalid/synthetic",
+            "source_page": 1,
+            "source_version": "invented-v1",
+            "source_sha256": null,
+            "as_of_date": "2026-12-13",
+            "pa": false,
+            "st": false,
+            "ql": false,
+            "state": "AZ",
+            "plan_year": 2026,
+            "plan_id": "cigna-FAKE-PLAN",
+            "drug_name": "INVENTED DRUG 4",
+            "covered": true,
+            "tier_raw": "1"
+          }
+        ],
+        "src_policy": [
+          {
+            "payer_id": "cigna",
+            "rxnorm_id": "1004",
+            "source_doc_id": "SYNTHETIC-ONLY",
+            "source_url": "https://example.invalid/synthetic",
+            "source_page": 1,
+            "source_version": "invented-v1",
+            "source_sha256": null,
+            "as_of_date": "2026-12-13",
+            "pa": true,
+            "st": null,
+            "ql": null,
+            "plan_year": 2026,
+            "formulary_id": null,
+            "drug_name": "INVENTED DRUG 4",
+            "policy_id": "FAKE-4",
+            "policy_title": "Invented policy"
+          }
+        ]
+      }
+    }
+  ]
+}
