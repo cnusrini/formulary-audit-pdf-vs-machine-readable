@@ -69,3 +69,10 @@ changing run metadata. Compare CSVs for results and JSON for provenance.
 The real research fixture is still pending. When it is published, CI runs
 `formulary-audit fixture check data/fixture --require-provenance`; this is not
 a claim that the current invented demo has independently verified evidence.
+
+The README statement coverage badge is checked on Ubuntu/Python 3.12 against
+`pytest --cov --cov-report=json` by `python scripts/check_coverage_badge.py`.
+It reports software statement coverage, not payer accuracy. The Docs badge links
+to maintained repository documentation; it does not claim hosted Pages deployment.
+The distribution job exercises `quickstart` from the installed wheel outside the
+checkout. Its 39 expected invented unit classifications remain unchanged.

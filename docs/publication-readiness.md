@@ -52,3 +52,29 @@ Official references:
 
 These files do not create a manuscript, PyPI release, Zenodo deposit, DOI,
 GitHub security setting, or journal submission.
+
+## Release and public availability record
+
+GitHub reports repository creation at 2026-12-13 15:23:40 UTC. Published
+prereleases already exist: v0.3.0 (2026-12-14 00:17:48 UTC) and v0.3.1
+(2026-12-14 02:51:17 UTC). These dates do not prove when a formerly private
+repository became public. Do not backdate a release or describe six months of
+public availability as already completed. Preserve release timestamps as evidence.
+
+The v0.4.0 release candidate adds the one-command invented quickstart, measured
+README coverage, and an optional rx_arrow membership-check example. The intended
+formal release must identify the tested commit, wheel, source distribution and
+checksums. It remains distinct from a completed real payer study.
+
+The [current SoftwareX guide](https://www.sciencedirect.com/journal/softwarex/publish/guide-for-authors),
+checked 22 December 2026, requires public software and the journal template;
+no six-month waiting requirement was found on that page. Confirm any separately
+communicated editorial requirement directly instead of treating a calendar
+anniversary as proof of submission eligibility.
+
+For automatic archiving, enable this repository in the
+[Zenodo integration](https://help.zenodo.org/docs/vcs/enable-repository/) before
+publishing a release. The presence of .zenodo.json and CITATION.cff does not
+prove that integration is enabled or that a DOI was issued. Record an actual DOI
+only after a public archival record resolves to the intended version. Enabling
+that account integration requires the maintainer's Zenodo access.

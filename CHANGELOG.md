@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.4.0 (development)
+## 0.4.0 (release candidate)
+
+- Add a one-command synthetic quickstart and optional rx_arrow bundle membership
+  example. Keep granular commands and the core runtime dependencies unchanged.
+- Add README CI, measured statement coverage, docs, license and Python badges;
+  CI checks the coverage value and exercises quickstart from the built wheel.
 
 - Align the study cohort and invented demo IDs with the supplied BSW TX 2026,
   Harbor TX 2027 and AvMed Standard FL 2027 datasets (rules 1.1.1).

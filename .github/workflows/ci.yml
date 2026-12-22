@@ -39,7 +39,10 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -c requirements-lock.txt -e '.[dev]'
-      - run: pytest --cov --cov-report=term-missing
+      - run: pytest --cov --cov-report=term-missing --cov-report=json
+      - name: Verify measured README coverage
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: python scripts/check_coverage_badge.py
       - run: formulary-audit fixture check examples/synthetic
       - name: Require provenance for any published research fixture
         if: ${{ hashFiles('data/fixture/expected_outcomes.csv') != '' }}
@@ -59,6 +62,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/wheel-env"
           "$RUNNER_TEMP/wheel-env/bin/python" -m pip install -c requirements-lock.txt dist/*.whl
           cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/wheel-env/bin/formulary-audit" quickstart --out wheel-quickstart
           "$RUNNER_TEMP/wheel-env/bin/formulary-audit" demo --out wheel-demo
           "$RUNNER_TEMP/wheel-env/bin/formulary-audit" fixture check wheel-demo
           "$RUNNER_TEMP/wheel-env/bin/formulary-audit" run wheel-demo --out wheel-results

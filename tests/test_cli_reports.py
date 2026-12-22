@@ -164,3 +164,34 @@ def test_snapshot_structure_and_empty_reports(export, tmp_path):
         snapshot[name] = []
     write_stats(snapshot, tmp_path, ["md", "json", "csv"])
     assert "No rows." in (tmp_path / "stats.md").read_text()
+
+
+def test_quickstart_matches_granular_pipeline(tmp_path):
+    out = tmp_path / "demo_run"
+    invoke(["quickstart", "--out", out])
+    check = json.loads((out / "results/fixture-check.json").read_text())
+    assert check["passed"] and check["expected_units"] == 39
+    evidence = json.loads((out / "results/avmed-1004.json").read_text())
+    assert evidence["explanations"][0]["unit"]["primary_outcome"] == "JSON_NE_POLICY"
+    granular = tmp_path / "granular"
+    invoke(["run", out / "inputs", "--out", granular])
+    for name in ["units", "payer_stats", "payer_outcomes", "field_mismatches", "exclusions"]:
+        assert (out / f"results/{name}.csv").read_bytes() == (granular / f"{name}.csv").read_bytes()
+    before = (out / "results/audit.json").read_bytes()
+    invoke(["quickstart", "--out", out], 2)
+    assert (out / "results/audit.json").read_bytes() == before
+
+
+def test_quickstart_reports_fixture_failure(tmp_path, monkeypatch):
+    from formulary_audit import cli
+
+    original = cli.compare_fixture
+
+    def failed(audit, expected):
+        result = original(audit, expected)
+        return {**result, "passed": False, "differences": [{"field": "injected_failure"}]}
+
+    monkeypatch.setattr(cli, "compare_fixture", failed)
+    out = tmp_path / "failed_run"
+    invoke(["quickstart", "--out", out], 1)
+    assert not json.loads((out / "results/fixture-check.json").read_text())["passed"]
