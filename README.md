@@ -19,6 +19,8 @@ source consistency; it does not establish clinical correctness or determine cove
 
 **Reproduce the manuscript example:** follow [the synthetic walkthrough](docs/worked-example.md).
 
+**Review the latest changes and release decisions:** [v0.4.0 review summary](docs/v0.4.0-review.md).
+
 **Review the supplied sample import:** follow [the reviewer walkthrough](docs/reviewer-guide.md).
 The supplied-data path is one JSON loader, one SQL file, and one read-only report
 writer. No additional service or model is required.

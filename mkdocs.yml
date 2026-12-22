@@ -12,4 +12,5 @@ nav:
   - Optional rx_arrow integration: rx-arrow.md
   - Reproducibility: reproducibility.md
   - Review response: reproducibility-status.md
+  - v0.4.0 review summary: v0.4.0-review.md
   - Publication readiness: publication-readiness.md
