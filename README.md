@@ -19,6 +19,8 @@ source consistency; it does not establish clinical correctness or determine cove
 
 **Reproduce the manuscript example:** follow [the synthetic walkthrough](docs/worked-example.md).
 
+**Check submission artifacts and remaining gaps:** [repository checklist](docs/repository-checklist.md).
+
 **Review the latest changes and release decisions:** [v0.4.0 review summary](docs/v0.4.0-review.md).
 
 **Review the supplied sample import:** follow [the reviewer walkthrough](docs/reviewer-guide.md).

@@ -76,3 +76,12 @@ It reports software statement coverage, not payer accuracy. The Docs badge links
 to maintained repository documentation; it does not claim hosted Pages deployment.
 The distribution job exercises `quickstart` from the installed wheel outside the
 checkout. Its 39 expected invented unit classifications remain unchanged.
+
+## Repository artifact audit
+
+See the [submission artifact checklist](repository-checklist.md) for the current
+release, DOI and hosted-documentation gaps. `python benchmarks/run_smoke.py`
+records local quickstart and full-suite timings after installation; it promises
+no cross-platform time limit. CI checks built distributions with
+`scripts/check_distribution.py`. The Pages workflow deploys from `main` after
+merging and enabling the GitHub Actions Pages source; hosting remains unverified.

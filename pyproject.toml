@@ -30,7 +30,7 @@ Documentation = "https://github.com/cnusrini/formulary-audit-pdf-vs-machine-read
 packages = ["src/formulary_audit"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/docs", "/examples", "/data", "/analysis", "/benchmarks", "/scripts", "/README.md", "/LICENSE", "/LICENSE.txt", "/NOTICE", "/CITATION.cff", "/CHANGELOG.md", "/CONTRIBUTING.md", "/pyproject.toml", "/mkdocs.yml", "/requirements-lock.txt"]
+include = ["/src", "/tests", "/docs", "/examples", "/data", "/analysis", "/benchmarks", "/scripts", "/README.md", "/LICENSE", "/LICENSE.txt", "/NOTICE", "/CITATION.cff", "/CHANGELOG.md", "/CONTRIBUTING.md", "/CODE_OF_CONDUCT.md", "/SECURITY.md", "/.zenodo.json", "/pyproject.toml", "/mkdocs.yml", "/requirements-lock.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

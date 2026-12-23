@@ -2,6 +2,10 @@
 
 ## 0.4.0 (release candidate)
 
+- Add a repository submission-artifact checklist, local smoke-timing script,
+  distribution hygiene checks and a main-only GitHub Pages workflow. Hosting
+  and archival DOI remain pending; include governance metadata in source archives.
+
 - Add a one-command synthetic quickstart and optional rx_arrow bundle membership
   example. Keep granular commands and the core runtime dependencies unchanged.
 - Add README CI, measured statement coverage, docs, license and Python badges;
