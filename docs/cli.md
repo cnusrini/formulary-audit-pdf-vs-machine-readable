@@ -73,3 +73,14 @@ policy rows. Valid capture dates remain required by the input models. This is
 a structural evidence gate, not verification of the URL, hash or transcription.
 Failed file-backed SQL runs identify the retained diagnostic DB path and explain
 how to choose a new destination before retrying.
+
+## One-command invented demonstration
+
+```sh
+formulary-audit quickstart --out demo_run
+```
+
+Writes `inputs/` and `results/`, including `stats.md`, the audit snapshot, CSV/JSON
+reports, `fixture-check.json` and `avmed-1004.json`. It refuses an existing root
+directory. A failed fixture check retains diagnostic outputs and exits 1.
+The granular demo, validate, run, stats, explain and fixture commands remain available.

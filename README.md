@@ -1,5 +1,11 @@
 # Formulary audit
 
+[![CI](https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable/actions/workflows/ci.yml?query=branch%3Amain)
+[![Coverage](https://img.shields.io/badge/coverage-99.85%25-brightgreen)](docs/reproducibility.md)
+[![Docs](https://img.shields.io/badge/docs-repository-blue)](docs/index.md)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE.txt)
+[![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](pyproject.toml)
+
 Compare normalized records from formulary PDFs, CMS `drugs.json`, and
 prior-authorization / step-therapy policy documents. A versioned DuckDB engine
 reports disagreements by **payer, formulary, and RxNorm ID**, with source evidence.
@@ -12,6 +18,10 @@ This tool checks
 source consistency; it does not establish clinical correctness or determine coverage.
 
 **Reproduce the manuscript example:** follow [the synthetic walkthrough](docs/worked-example.md).
+
+**Check submission artifacts and remaining gaps:** [repository checklist](docs/repository-checklist.md).
+
+**Review the latest changes and release decisions:** [v0.4.0 review summary](docs/v0.4.0-review.md).
 
 **Review the supplied sample import:** follow [the reviewer walkthrough](docs/reviewer-guide.md).
 The supplied-data path is one JSON loader, one SQL file, and one read-only report
@@ -30,6 +40,14 @@ python -m venv .venv
 source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install .
+formulary-audit quickstart --out demo_run
+```
+
+This copies invented inputs, runs the audit, checks all 39 expected labels and
+saves an AvMed example explanation. Read `demo_run/results/stats.md`. Use a new
+destination on each run. For individual steps:
+
+```sh
 formulary-audit demo --out synthetic-export
 formulary-audit validate synthetic-export
 formulary-audit run synthetic-export --out synthetic-results
@@ -103,6 +121,13 @@ It does not invent coverage or capture dates, or treat producer values as
 independent ground truth. See [analysis queries](analysis/README.md) and
 [sample provenance](data/payer_samples/README.md). The DB is local and reproducible.
 
+## Optional rx_arrow integration
+
+Use [rx_arrow](https://github.com/cnusrini/rx_arrow) to check whether input RxNorm
+IDs occur in a pinned local terminology bundle before `Audit.from_dir(...)`. The
+[optional example](docs/rx-arrow.md) saves names and bundle provenance alongside
+the audit. Bundle membership does not validate drug-to-ID mapping or coverage.
+
 ## Python API
 
 ```python
@@ -139,7 +164,7 @@ release code. Feature branches do not publish releases automatically.
 
 ## Licenses and citation
 
-Code: Apache-2.0 in identical `LICENSE` and `LICENSE.txt` files. Project-created data assets:
+Code: Apache-2.0 in [LICENSE.txt](LICENSE.txt). Project-created data assets:
 CC BY 4.0, as described in [data/LICENSE.txt](data/LICENSE.txt). Issuer documents
 are not redistributed. Supplied payer exports are preserved under their source
 rights without a new project license grant. Publishing other derived real data requires a separate review

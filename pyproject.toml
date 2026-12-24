@@ -10,7 +10,7 @@ authors = [{name = "Srinivas Babu Ratnam", email = "cnu.srini@gmail.com"}]
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
-license-files = ["LICENSE", "LICENSE.txt", "NOTICE"]
+license-files = ["LICENSE.txt", "NOTICE"]
 dependencies = ["duckdb>=1.4,<2", "pyarrow>=18,<24", "pydantic>=2.10,<3", "typer>=0.15,<1", "pandas>=2.2,<3", "numpy>=1.26,<2.4"]
 classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering", "Operating System :: OS Independent"]
 
@@ -30,7 +30,7 @@ Documentation = "https://github.com/cnusrini/formulary-audit-pdf-vs-machine-read
 packages = ["src/formulary_audit"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/docs", "/examples", "/data", "/analysis", "/benchmarks", "/scripts", "/README.md", "/LICENSE", "/LICENSE.txt", "/NOTICE", "/CITATION.cff", "/CHANGELOG.md", "/CONTRIBUTING.md", "/pyproject.toml", "/mkdocs.yml", "/requirements-lock.txt"]
+include = ["/src", "/tests", "/docs", "/examples", "/data", "/analysis", "/benchmarks", "/scripts", "/README.md", "/LICENSE.txt", "/NOTICE", "/CITATION.cff", "/CHANGELOG.md", "/CONTRIBUTING.md", "/CODE_OF_CONDUCT.md", "/SECURITY.md", "/.zenodo.json", "/pyproject.toml", "/mkdocs.yml", "/requirements-lock.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

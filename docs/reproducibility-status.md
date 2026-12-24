@@ -51,7 +51,7 @@ public contribution guidance. Historical archives have not been described as cle
 
 ## Verification
 
-Local checks: 198 tests pass with 99.84% statement coverage; lint, formatting,
+Local checks: 200 tests pass with 99.85% statement coverage; lint, formatting,
 strict type checks, schema drift, rule baseline and strict documentation build pass.
 The invented fixture remains 39/39; default synthetic shares are 27.3% of the
 eligible union and 33.3% of eligible shared keys. Neither is real research evidence.
