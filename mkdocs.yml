@@ -1,4 +1,5 @@
 site_name: Formulary audit
+site_url: https://cnusrini.github.io/formulary-audit-pdf-vs-machine-readable/
 repo_url: https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable
 nav:
   - Overview: index.md
@@ -9,6 +10,9 @@ nav:
   - CLI and API: cli.md
   - Fixtures: fixture.md
   - Producers: producers.md
+  - Optional rx_arrow integration: rx-arrow.md
   - Reproducibility: reproducibility.md
   - Review response: reproducibility-status.md
+  - v0.4.0 review summary: v0.4.0-review.md
+  - Repository artifact checklist: repository-checklist.md
   - Publication readiness: publication-readiness.md

@@ -21,6 +21,7 @@ from formulary_audit.reports.output import (
     explain_snapshot,
     read_snapshot,
     write_audit,
+    write_json,
     write_stats,
 )
 from formulary_audit.reports.samples import report_samples
@@ -168,6 +169,33 @@ def demo(out: Annotated[Path, typer.Option("--out")]) -> None:
     with as_file(files("formulary_audit").joinpath("demo")) as source:
         shutil.copytree(source, out)
     typer.echo(f"Copied SYNTHETIC demo data to {out}; these are not payer facts")
+
+
+@app.command()
+@guarded
+def quickstart(out: Annotated[Path, typer.Option("--out")]) -> None:
+    """Copy invented inputs, audit, check expected labels, and save one explanation."""
+    if out.exists():
+        raise InputError(f"Quickstart destination exists: {out}; choose a new directory")
+    out.mkdir(parents=True)
+    inputs, results = out / "inputs", out / "results"
+    demo(inputs)
+    with Audit.from_dir(inputs) as audit:
+        write_audit(audit, results)
+        check = compare_fixture(audit, inputs / "expected_outcomes.csv")
+    write_json(results / "fixture-check.json", check)
+    snapshot = read_snapshot(results)
+    write_json(
+        results / "avmed-1004.json",
+        {
+            "metadata": snapshot["metadata"],
+            "explanations": explain_snapshot(snapshot, "avmed_std_fl", "1004"),
+        },
+    )
+    typer.echo(f"SYNTHETIC results: {results / 'stats.md'}")
+    typer.echo(f"Fixture: {check['expected_units']} expected units; passed={check['passed']}")
+    if not check["passed"]:
+        raise typer.Exit(1)
 
 
 @fixture_app.command("check")

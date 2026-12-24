@@ -1,6 +1,18 @@
 # Changelog
 
-## 0.4.0 (development)
+## 0.4.0 (release candidate)
+
+- Keep LICENSE.txt as the single root code license; update links, packaging and
+  CI after removing the duplicate LICENSE file. Apache-2.0 terms are unchanged.
+
+- Add a repository submission-artifact checklist, local smoke-timing script,
+  distribution hygiene checks and a main-only GitHub Pages workflow. Hosting
+  and archival DOI remain pending; include governance metadata in source archives.
+
+- Add a one-command synthetic quickstart and optional rx_arrow bundle membership
+  example. Keep granular commands and the core runtime dependencies unchanged.
+- Add README CI, measured statement coverage, docs, license and Python badges;
+  CI checks the coverage value and exercises quickstart from the built wheel.
 
 - Align the study cohort and invented demo IDs with the supplied BSW TX 2026,
   Harbor TX 2027 and AvMed Standard FL 2027 datasets (rules 1.1.1).
