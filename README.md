@@ -3,7 +3,7 @@
 [![CI](https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cnusrini/formulary-audit-pdf-vs-machine-readable/actions/workflows/ci.yml?query=branch%3Amain)
 [![Coverage](https://img.shields.io/badge/coverage-99.85%25-brightgreen)](docs/reproducibility.md)
 [![Docs](https://img.shields.io/badge/docs-repository-blue)](docs/index.md)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE.txt)
 [![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](pyproject.toml)
 
 Compare normalized records from formulary PDFs, CMS `drugs.json`, and
@@ -164,7 +164,7 @@ release code. Feature branches do not publish releases automatically.
 
 ## Licenses and citation
 
-Code: Apache-2.0 in identical `LICENSE` and `LICENSE.txt` files. Project-created data assets:
+Code: Apache-2.0 in [LICENSE.txt](LICENSE.txt). Project-created data assets:
 CC BY 4.0, as described in [data/LICENSE.txt](data/LICENSE.txt). Issuer documents
 are not redistributed. Supplied payer exports are preserved under their source
 rights without a new project license grant. Publishing other derived real data requires a separate review

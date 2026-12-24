@@ -2,6 +2,9 @@
 
 ## 0.4.0 (release candidate)
 
+- Keep LICENSE.txt as the single root code license; update links, packaging and
+  CI after removing the duplicate LICENSE file. Apache-2.0 terms are unchanged.
+
 - Add a repository submission-artifact checklist, local smoke-timing script,
   distribution hygiene checks and a main-only GitHub Pages workflow. Hosting
   and archival DOI remain pending; include governance metadata in source archives.

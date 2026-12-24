@@ -6,7 +6,7 @@ dev. Do not commit directly to main or dev. Merging requires maintainer approval
 Install `.[dev,docs]` and run the checks in docs/reproducibility.md. Add tests for
 behavior changes. Semantic changes require a rules version bump, explained
 outcome effects, and independently justified labels. Generate schema changes
-using scripts/generate_schemas.py. Keep LICENSE and LICENSE.txt identical.
+using scripts/generate_schemas.py. Keep the root code license in LICENSE.txt.
 
 Do not commit private data, credentials, proprietary notebooks, or issuer source
 documents. Distinguish invented examples from verified research evidence. File

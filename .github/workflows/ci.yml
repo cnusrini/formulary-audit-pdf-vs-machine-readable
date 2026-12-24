@@ -25,7 +25,6 @@ jobs:
       - run: git diff --exit-code -- examples/synthetic src/formulary_audit/demo
       - run: python scripts/check_rule_version.py
       - run: mkdocs build --strict
-      - run: python -c "from pathlib import Path; assert Path('LICENSE').read_bytes() == Path('LICENSE.txt').read_bytes()"
   test:
     strategy:
       fail-fast: false

@@ -48,7 +48,7 @@ Do not cite this as live documentation until the deployment succeeds.
 
 | Item | Status and evidence |
 | --- | --- |
-| License | Root `LICENSE` and `LICENSE.txt` contain identical Apache-2.0 terms. The second filename supports the SoftwareX convention; these are not two different software licenses. Data rights are stated separately. |
+| License | Root `LICENSE.txt` contains the Apache-2.0 terms. The duplicate root `LICENSE` was removed; the code license is unchanged. Data rights are stated separately. |
 | Per-file notices | Python and SQL source files include SPDX identifiers. JMLR MLOSS asks for licensing terms mentioned in each source file; it does not prescribe SPDX as the only syntax. |
 | Community/security | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `SECURITY.md` exist. Four contributor issues are open; their existence alone is not evidence of outside adoption. |
 | Build/install | `pyproject.toml` defines wheel/source builds. CI builds and installs the wheel in a fresh environment outside the checkout. |
